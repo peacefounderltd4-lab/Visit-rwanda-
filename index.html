@@ -1,23 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our 
-<img src="photo29.jpg">
-<img src="photo30.jpg">
-<img src="photo31.jpg">
-<img src="photo32.jpg">
-<img src="photo33.jpg">
-<img src="photo34.jpg">
-<img src="photo35.jpg">
-
-</div>
-
-<div class="box">
-<button>Contact Us</button>
-</div>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Project - Rwanda</title>
+<style>
+body{font-family:Arial;text-align:center;background:#f2f2f2;margin:0}
+.header{background:#111;color:white;padding:25px}
+img{width:95%;border-radius:15px;margin:10px}
+</style>
+</head>
+<body>
+<div class="header"><h1>Our Project - Rwanda</h1><p>Visit Rwanda</p></div>
+<div id="gallery"></div>
+<script>
+for(let i=1;i<=10;i++){
+document.getElementById("gallery").innerHTML += '<img src="photo'+i+'.jpg">';
+}
+</script>
 </body>
 </html>
-
-  
