@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visit Rwanda</title>
+<style>
+body{font-family:Arial;text-align:center;margin:0;background:#f5f5f5}
+.header{background:green;color:white;padding:30px}
+img{width:100%;border-radius:15px}
+.box{background:white;margin:15px;padding:20px;border-radius:15px}
+button{background:green;color:white;padding:15px 25px;border:none;border-radius:20px;font-size:16px}
+</style>
+</head>
+<body>
+
+<div class="header">
+<h1>Visit Rwanda 🇷🇼</h1>
+<p>Land of a Thousand Hills</p>
+</div>
+
+<div class="box">
+<img src="photo.jpg">
+<h2>Welcome to Rwanda</h2>
+<p>Visit Rwanda - Land of a Thousand Hills. Meet mountain gorillas, explore Akagera & Nyungwe, relax at Lake Kivu & enjoy clean, safe Kigali. Culture, coffee & warm people await you. Come discover the magic! #VisitRwanda</p>
+<button>Book Your Trip</button>
+</div>
+
+<div class="box">
+<h3>🌋 Gorillas</h3>
+<p>Volcanoes National Park</p>
+<h3>🦁 Akagera</h3>
+<p>Big Five Safari</p>
+<h3>🏖️ Lake Kivu</h3>
+<p>Relax & Enjoy</p>
+</div>
+
+</body>
+</html>
