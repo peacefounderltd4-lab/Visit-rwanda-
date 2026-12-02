@@ -5,45 +5,302 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Visit Rwanda | Holistic & Purpose-Driven Tourism</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background: #f8fafc; color: #1e293b; line-height: 1.6; }
-    header { background: #0f5132; color: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    header h2 span { color: #eab308; }
-    nav a { color: #fff; text-decoration: none; margin-left: 12px; font-size: 14px; font-weight: bold; }
-    .hero { background: #0f5132; color: #fff; text-align: center; padding: 50px 5%; border-top: 1px solid rgba(255,255,255,0.1); }
-    .hero h1 { font-size: 28px; margin-bottom: 12px; }
-    .hero p { max-width: 700px; margin: 0 auto 20px; color: #e2e8f0; }
-    .btn { display: inline-block; background: #eab308; color: #1e293b; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; margin: 5px; border: none; cursor: pointer; }
-    section { padding: 40px 5%; max-width: 1100px; margin: auto; }
-    h2.title { color: #0f5132; text-align: center; margin-bottom: 20px; font-size: 24px; }
-    .box { background: #fff; padding: 20px; border-left: 4px solid #0f5132; border-radius: 6px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: #fff; padding: 18px; border-radius: 8px; border-top: 4px solid #198754; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    .card h3 { color: #0f5132; margin-bottom: 8px; }
-    .card ul { padding-left: 18px; margin-top: 8px; font-size: 14px; }
-    table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    th, td { padding: 12px; border: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
-    th { background: #0f5132; color: #fff; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; }
-    .photo-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; }
-    .photo-card a { display: block; text-decoration: none; color: #1e293b; }
-    .photo-card img { width: 100%; height: auto; display: block; }
-    .photo-card p { padding: 10px; font-size: 13px; font-weight: bold; }
-    .form-box { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-    input, select, textarea { width: 100%; padding: 10px; margin: 8px 0 14px; border: 1px solid #cbd5e1; border-radius: 5px; }
-    footer { background: #1e293b; color: #cbd5e1; text-align: center; padding: 25px 5%; margin-top: 30px; font-size: 14px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: #0f5132;
+      color: #ffffff;
+      padding: 14px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    header .logo {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    header .logo span {
+      color: #eab308;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #eab308;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f5132 0%, #14532d 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 50px 5%;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 22px;
+      color: #e2e8f0;
+      font-size: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #eab308;
+      color: #1e293b;
+      padding: 11px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      margin: 4px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .btn-green {
+      background: #0f5132;
+      color: #ffffff;
+    }
+
+    .btn-light {
+      background: #ffffff;
+      color: #0f5132;
+    }
+
+    section {
+      padding: 38px 5%;
+      max-width: 1140px;
+      margin: auto;
+    }
+
+    h2.title {
+      color: #0f5132;
+      text-align: center;
+      margin-bottom: 18px;
+      font-size: 24px;
+    }
+
+    .box {
+      background: #ffffff;
+      padding: 20px;
+      border-left: 4px solid #0f5132;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .box h3 {
+      color: #0f5132;
+      margin-bottom: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 18px;
+      border-radius: 8px;
+      border-top: 4px solid #198754;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .card h3 {
+      color: #0f5132;
+      margin-bottom: 8px;
+      font-size: 17px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .card ul li {
+      margin-bottom: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: #0f5132;
+      color: #ffffff;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 15px;
+    }
+
+    .photo-card {
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .photo-card a {
+      display: block;
+      text-decoration: none;
+      color: #1e293b;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .photo-card p {
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .form-card {
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      border-top: 4px solid #0f5132;
+    }
+
+    .form-card h3 {
+      color: #0f5132;
+      margin-bottom: 6px;
+      font-size: 19px;
+    }
+
+    .form-sub {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    .forms-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .forms-stack {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .contact-box {
+      background: #ffffff;
+      padding: 22px;
+      border-radius: 10px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      margin-top: 24px;
+    }
+
+    footer {
+      background: #1e293b;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 25px 5%;
+      margin-top: 30px;
+      font-size: 13.5px;
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h2>Visit <span>Rwanda</span></h2>
+    <div class="logo">Visit <span>Rwanda</span></div>
     <nav>
       <a href="#vision">Vision</a>
       <a href="#pillars">6 Pillars</a>
       <a href="#matrix">Impact</a>
       <a href="#gallery">Images</a>
-      <a href="#register">Register</a>
+      <a href="#forms">Forms & Membership</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -51,8 +308,8 @@
   <div class="hero">
     <h1>Holistic & Purpose-Driven Tourism in Rwanda</h1>
     <p>Expanding travel beyond sightseeing into faith, education, heritage, healing, investment, and community empowerment.</p>
-    <a href="#register" class="btn">Register Now</a>
-    <a href="https://sites.google.com/" target="_blank" class="btn" style="background:#fff;">Visit Main Google Site</a>
+    <a href="#visitor-membership-form" class="btn">Visitor & Membership</a>
+    <a href="#promote-rwanda-form" class="btn btn-light">Promote Rwanda</a>
   </div>
 
   <section id="vision">
@@ -128,44 +385,48 @@
   </section>
 
   <section id="matrix">
-    <h2 class="title">Summary Matrix of Pillars & Expected Impact</h2>
-    <div style="overflow-x:auto;">
+    <h2 class="title">Summary Matrix & Expected Impact</h2>
+    <div class="table-wrap">
       <table>
-        <tr>
-          <th>Tourism Pillar</th>
-          <th>Key Destinations & Activities</th>
-          <th>Primary Impact</th>
-        </tr>
-        <tr>
-          <td><strong>Religious Tourism</strong></td>
-          <td>Kibeho, Ruhango gatherings, Christian conventions, spiritual retreats</td>
-          <td>Spiritual renewal, faith-based fellowship, local hospitality growth</td>
-        </tr>
-        <tr>
-          <td><strong>Educational Tourism</strong></td>
-          <td>Historical sites, national parks, lakes, schools, and industry hubs</td>
-          <td>Knowledge transfer, historical awareness, environmental stewardship</td>
-        </tr>
-        <tr>
-          <td><strong>Cultural & Heritage</strong></td>
-          <td>Nyanza Royal Palace, heritage museums, Intore dance, local crafts</td>
-          <td>Preservation of royal history, traditions, and artisan livelihoods</td>
-        </tr>
-        <tr>
-          <td><strong>Medical & Mental Health</strong></td>
-          <td>Depression recovery programs, counseling centers, wellness retreats</td>
-          <td>Emotional healing, mental health support, physical recovery</td>
-        </tr>
-        <tr>
-          <td><strong>Investment Tourism</strong></td>
-          <td>Special Economic Zones, agriculture, ICT, mining, stakeholder forums</td>
-          <td>Foreign and domestic capital inflow, job creation, partnerships</td>
-        </tr>
-        <tr>
-          <td><strong>Volunteer & Mutual Aid</strong></td>
-          <td>Community projects, medical/education aid, skill-sharing programs</td>
-          <td>Two-way support, poverty reduction, community resilience</td>
-        </tr>
+        <thead>
+          <tr>
+            <th>Tourism Pillar</th>
+            <th>Key Destinations & Activities</th>
+            <th>Primary Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Religious Tourism</strong></td>
+            <td>Kibeho, Ruhango gatherings, Christian conventions, spiritual retreats</td>
+            <td>Spiritual renewal, faith-based fellowship, local hospitality growth</td>
+          </tr>
+          <tr>
+            <td><strong>Educational Tourism</strong></td>
+            <td>Historical sites, national parks, lakes, schools, and industry hubs</td>
+            <td>Knowledge transfer, historical awareness, environmental stewardship</td>
+          </tr>
+          <tr>
+            <td><strong>Cultural & Heritage</strong></td>
+            <td>Nyanza Royal Palace, heritage museums, Intore dance, local crafts</td>
+            <td>Preservation of royal history, traditions, and artisan livelihoods</td>
+          </tr>
+          <tr>
+            <td><strong>Medical & Mental Health</strong></td>
+            <td>Depression recovery programs, counseling centers, wellness retreats</td>
+            <td>Emotional healing, mental health support, physical recovery</td>
+          </tr>
+          <tr>
+            <td><strong>Investment Tourism</strong></td>
+            <td>Special Economic Zones, agriculture, ICT, mining, stakeholder forums</td>
+            <td>Foreign and domestic capital inflow, job creation, partnerships</td>
+          </tr>
+          <tr>
+            <td><strong>Volunteer & Mutual Aid</strong></td>
+            <td>Community projects, medical/education aid, skill-sharing programs</td>
+            <td>Two-way support, poverty reduction, community resilience</td>
+          </tr>
+        </tbody>
       </table>
     </div>
   </section>
@@ -186,45 +447,77 @@
     </div>
   </section>
 
-  <section id="register">
-    <h2 class="title">Register & Contact Us</h2>
-    <div class="grid">
-      <div class="form-box">
-        <h3>Visitor & Partner Registration</h3>
-        <form onsubmit="event.preventDefault(); alert('Thank you for registering! Our Visit Rwanda team will contact you shortly.');">
-          <input type="text" placeholder="Full Name" required />
-          <input type="email" placeholder="Email Address" required />
-          <input type="text" placeholder="Country / Organization" required />
-          <select required>
-            <option value="">-- Select Tourism Pillar of Interest --</option>
-            <option>1. Religious Tourism</option>
-            <option>2. Educational Tourism</option>
-            <option>3. Cultural & Heritage Tourism</option>
-            <option>4. Medical & Mental Health Tourism</option>
-            <option>5. Investment Tourism</option>
-            <option>6. Volunteer & Philanthropic Tourism</option>
+  <section id="forms">
+    <h2 class="title">Registration, Membership & Promote Rwanda</h2>
+    <div class="forms-stack">
+
+      <!-- Form 1: Visitor, Partner & Membership -->
+      <div class="form-card" id="visitor-membership-form">
+        <h3>1. Visitor, Partner & Membership Form</h3>
+        <p class="form-sub">Register for purpose-driven travel, partnerships, or join our community membership.</p>
+        <form action="https://formsubmit.co/peacefounderltd4@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Visitor / Membership Registration - Visit Rwanda" />
+          <input type="hidden" name="_captcha" value="false" />
+
+          <label for="v-name">Full Name</label>
+          <input type="text" id="v-name" name="Full_Name" placeholder="Enter your full name" required />
+
+          <label for="v-email">Email Address</label>
+          <input type="email" id="v-email" name="Email" placeholder="example@email.com" required />
+
+          <label for="v-phone">Phone / WhatsApp Number</label>
+          <input type="text" id="v-phone" name="Phone_WhatsApp" placeholder="+250 ..." required />
+
+          <label for="v-country">Country & Organization</label>
+          <input type="text" id="v-country" name="Country_Organization" placeholder="e.g., Rwanda / Organization" required />
+
+          <label for="v-membership">Membership Type</label>
+          <select id="v-membership" name="Membership_Type" required>
+            <option value="">-- Choose Membership Option --</option>
+            <option value="Individual Member">Individual Member</option>
+            <option value="Institutional / Corporate Partner">Institutional / Corporate Partner</option>
+            <option value="Community / Faith / Youth Group Member">Community / Faith / Youth Group Member</option>
+            <option value="Visitor / Inquiry Only">Visitor / Inquiry Only</option>
           </select>
-          <button type="submit" class="btn" style="width:100%;">Complete Registration</button>
+
+          <label for="v-pillar">Primary Tourism Pillar</label>
+          <select id="v-pillar" name="Tourism_Pillar" required>
+            <option value="">-- Select Tourism Pillar --</option>
+            <option value="1. Religious Tourism">1. Religious Tourism</option>
+            <option value="2. Educational Tourism">2. Educational Tourism</option>
+            <option value="3. Cultural & Heritage Tourism">3. Cultural & Heritage Tourism</option>
+            <option value="4. Medical & Mental Health Tourism">4. Medical & Mental Health Tourism</option>
+            <option value="5. Investment Tourism">5. Investment Tourism</option>
+            <option value="6. Volunteer & Philanthropic Tourism">6. Volunteer & Philanthropic Tourism</option>
+          </select>
+
+          <label for="v-notes">Notes or Goals</label>
+          <textarea id="v-notes" name="Notes" rows="3" placeholder="Tell us about your trip, partnership, or membership goal..."></textarea>
+
+          <button type="submit" class="btn" style="width:100%;">Submit Registration & Membership</button>
         </form>
       </div>
-      <div class="form-box" id="contact">
-        <h3>Contact Us</h3>
-        <p><strong>Location:</strong> Kigali, Rwanda</p>
-        <p><strong>Email:</strong> info@visitrwandaa.com</p>
-        <p><strong>Website:</strong> www.visitrwandaa.com</p>
-        <form onsubmit="event.preventDefault(); alert('Message sent successfully! We will reply soon.');" style="margin-top:12px;">
-          <input type="text" placeholder="Your Name" required />
-          <textarea rows="3" placeholder="Write your message here..." required></textarea>
-          <button type="submit" class="btn" style="width:100%; background:#0f5132; color:#fff;">Send Message</button>
-        </form>
-      </div>
-    </div>
-  </section>
 
-  <footer>
-    <p><strong>Visit Rwanda — Holistic & Purpose-Driven Tourism</strong></p>
-    <p>© 2026 All Rights Reserved</p>
-  </footer>
+      <!-- Form 2: Promote Rwanda -->
+      <div class="form-card" id="promote-rwanda-form">
+        <h3>2. Promote Rwanda Form (Ambassadors & Creators)</h3>
+        <p class="form-sub">Apply to showcase and promote Rwanda through Visit Rwanda across all key categories.</p>
+        <form action="https://formsubmit.co/peacefounderltd4@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New Promote Rwanda Application - Visit Rwanda" />
+          <input type="hidden" name="_captcha" value="false" />
 
-</body>
-</html>
+          <label for="p-name">Full Name / Brand or Stage Name</label>
+          <input type="text" id="p-name" name="Promoter_Name" placeholder="Your full name or public name" required />
+
+          <label for="p-email">Email Address</label>
+          <input type="email" id="p-email" name="Promoter_Email" placeholder="example@email.com" required />
+
+          <label for="p-phone">Phone / WhatsApp Number</label>
+          <input type="text" id="p-phone" name="Promoter_Phone" placeholder="+250 ..." required />
+
+          <label for="p-category">Your Category / Role</label>
+          <select id="p-category" name="Promoter_Category" required>
+            <option value="">-- Select Your Category --</option>
+            <option value="Football Players">Football Players (Abakinnyi b'umupira / football)</option>
+            <option value="Film Actors / Creators">Film Actors & Creators (Abakinnyi ba film)</option>
+            <option value="Artists /
