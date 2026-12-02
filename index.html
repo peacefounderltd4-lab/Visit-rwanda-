@@ -1,14 +1,231 @@
-for="email">Email Address</label>
-            <input type="email" id="email" placeholder="example@email.com" required />
-          </div>
-          <div class="form-group">
-            <label for="country">Country / Organization</label>
-            <input type="text" id="country" placeholder="e.g., Rwanda / Organization Name" required />
-          </div>
-          <div class="form-group">
-            <label for="pillar">Select Tourism Pillar of Interest</label>
-            <select id="pillar" required>
-              <option value="">-- Choose a Pillar --</option>
-              <option value="religious">1. Religious Tourism</option>
-              <option value="educational">2. Educational Tourism</option>
-              <option value="cultural">3. 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visit Rwanda | Holistic & Purpose-Driven Tourism</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f8fafc; color: #1e293b; line-height: 1.6; }
+    header { background: #0f5132; color: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header h2 span { color: #eab308; }
+    nav a { color: #fff; text-decoration: none; margin-left: 12px; font-size: 14px; font-weight: bold; }
+    .hero { background: #0f5132; color: #fff; text-align: center; padding: 50px 5%; border-top: 1px solid rgba(255,255,255,0.1); }
+    .hero h1 { font-size: 28px; margin-bottom: 12px; }
+    .hero p { max-width: 700px; margin: 0 auto 20px; color: #e2e8f0; }
+    .btn { display: inline-block; background: #eab308; color: #1e293b; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; margin: 5px; border: none; cursor: pointer; }
+    section { padding: 40px 5%; max-width: 1100px; margin: auto; }
+    h2.title { color: #0f5132; text-align: center; margin-bottom: 20px; font-size: 24px; }
+    .box { background: #fff; padding: 20px; border-left: 4px solid #0f5132; border-radius: 6px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: #fff; padding: 18px; border-radius: 8px; border-top: 4px solid #198754; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .card h3 { color: #0f5132; margin-bottom: 8px; }
+    .card ul { padding-left: 18px; margin-top: 8px; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    th, td { padding: 12px; border: 1px solid #e2e8f0; text-align: left; font-size: 14px; }
+    th { background: #0f5132; color: #fff; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; }
+    .photo-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); text-align: center; }
+    .photo-card a { display: block; text-decoration: none; color: #1e293b; }
+    .photo-card img { width: 100%; height: auto; display: block; }
+    .photo-card p { padding: 10px; font-size: 13px; font-weight: bold; }
+    .form-box { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    input, select, textarea { width: 100%; padding: 10px; margin: 8px 0 14px; border: 1px solid #cbd5e1; border-radius: 5px; }
+    footer { background: #1e293b; color: #cbd5e1; text-align: center; padding: 25px 5%; margin-top: 30px; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>Visit <span>Rwanda</span></h2>
+    <nav>
+      <a href="#vision">Vision</a>
+      <a href="#pillars">6 Pillars</a>
+      <a href="#matrix">Impact</a>
+      <a href="#gallery">Images</a>
+      <a href="#register">Register</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Holistic & Purpose-Driven Tourism in Rwanda</h1>
+    <p>Expanding travel beyond sightseeing into faith, education, heritage, healing, investment, and community empowerment.</p>
+    <a href="#register" class="btn">Register Now</a>
+    <a href="https://sites.google.com/" target="_blank" class="btn" style="background:#fff;">Visit Main Google Site</a>
+  </div>
+
+  <section id="vision">
+    <h2 class="title">Executive Summary & Core Vision</h2>
+    <div class="box">
+      <h3>Executive Summary</h3>
+      <p>This framework expands Rwanda's tourism value proposition into six high-impact pillars: <strong>Religious, Educational, Cultural & Heritage, Medical & Mental Health, Investment, and Volunteer & Philanthropic Tourism</strong>.</p>
+    </div>
+    <div class="box">
+      <h3>Core Vision</h3>
+      <p>To connect local communities, institutions, and international visitors through structured, purpose-driven travel experiences that deliver measurable social, health, cultural, and economic benefits.</p>
+    </div>
+  </section>
+
+  <section id="pillars">
+    <h2 class="title">The Six Pillars of Purpose-Driven Tourism</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Religious Tourism</h3>
+        <p>Traveling to sacred sites and faith-based gatherings for spiritual growth and worship.</p>
+        <ul>
+          <li>Sacred & Pilgrimage Sites (Kibeho)</li>
+          <li>Mass Prayers & Conventions (Ruhango & beyond)</li>
+          <li>Spiritual Retreats & Gospel Concerts</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. Educational Tourism</h3>
+        <p>Gaining knowledge, conducting research, and learning through direct experience.</p>
+        <ul>
+          <li>Historical Transformation & Reconciliation</li>
+          <li>National Parks, Lakes & Conservation</li>
+          <li>School Study Tours & Tech/Industry Hubs</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3. Cultural & Heritage Tourism</h3>
+        <p>Experiencing traditional Rwandan culture, royal history, and national heritage.</p>
+        <ul>
+          <li>Nyanza Royal Palace & Heritage Museums</li>
+          <li>Intore Traditional Dance & Storytelling</li>
+          <li>Indigenous Crafts, Pottery & Weaving</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>4. Medical & Mental Health</h3>
+        <p>Accessing healthcare services, mental health recovery, and peaceful wellness retreats.</p>
+        <ul>
+          <li>Depression Counseling & Healing Programs</li>
+          <li>Specialized Healthcare & Check-ups</li>
+          <li>Wellness Retreats & Stress Relief</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>5. Investment Tourism</h3>
+        <p>Business-oriented travel to explore opportunities and meet local stakeholders.</p>
+        <ul>
+          <li>Special Economic Zones (SEZs) & ICT</li>
+          <li>Stakeholder & Government Networking</li>
+          <li>Market & Tax Incentive Assessments</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>6. Volunteer & Philanthropic</h3>
+        <p>Connecting supporters with communities in need for mutual aid and empowerment.</p>
+        <ul>
+          <li>Skill-Sharing, Mentoring & Infrastructure</li>
+          <li>Medical, Educational & Social Support</li>
+          <li>Long-Term Sustainable Partnerships</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="matrix">
+    <h2 class="title">Summary Matrix & Expected Impact</h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <tr>
+          <th>Tourism Pillar</th>
+          <th>Key Destinations & Activities</th>
+          <th>Primary Impact</th>
+        </tr>
+        <tr>
+          <td><strong>Religious Tourism</strong></td>
+          <td>Kibeho, Ruhango gatherings, retreats</td>
+          <td>Spiritual renewal & fellowship</td>
+        </tr>
+        <tr>
+          <td><strong>Educational Tourism</strong></td>
+          <td>Historical sites, parks, schools, hubs</td>
+          <td>Knowledge transfer & conservation</td>
+        </tr>
+        <tr>
+          <td><strong>Cultural & Heritage</strong></td>
+          <td>Nyanza Palace, Intore dance, crafts</td>
+          <td>Preservation of history & traditions</td>
+        </tr>
+        <tr>
+          <td><strong>Medical & Mental Health</strong></td>
+          <td>Counseling centers, wellness retreats</td>
+          <td>Emotional & physical recovery</td>
+        </tr>
+        <tr>
+          <td><strong>Investment Tourism</strong></td>
+          <td>SEZs, agriculture, ICT, mining</td>
+          <td>Capital inflow & job creation</td>
+        </tr>
+        <tr>
+          <td><strong>Volunteer & Mutual Aid</strong></td>
+          <td>Community projects, skill-sharing</td>
+          <td>Two-way support & resilience</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2 class="title">Explore Rwanda in Pictures (Tap Image for Full Size)</h2>
+    <div class="gallery">
+      <div class="photo-card"><a href="photo1.jpg" target="_blank"><img src="photo1.jpg" alt="Photo 1"><p>Photo 1 (Tap for Full View)</p></a></div>
+      <div class="photo-card"><a href="Photo2%20(1).jpg" target="_blank"><img src="Photo2%20(1).jpg" alt="Photo 2"><p>Photo 2 (Tap for Full View)</p></a></div>
+      <div class="photo-card"><a href="Photo3%20(2).jpg" target="_blank"><img src="Photo3%20(2).jpg" alt="Photo 3"><p>Photo 3 (Tap for Full View)</p></a></div>
+      <div class="photo-card"><a href="Photo4%20(1).jpg" target="_blank"><img src="Photo4%20(1).jpg" alt="Photo 4"><p>Photo 4 (Tap for Full View)</p></a></div>
+      <div class="photo-card"><a href="Photo5%20(1).jpg" target="_blank"><img src="Photo5%20(1).jpg" alt="Photo 5"><p>Photo 5 (Tap for Full View)</p></a></div>
+      <div class="photo-card"><a href="Photo6%20(1).jpg" target="_blank"><img src="Photo6%20(1).jpg" alt="Photo 6"><p>Photo 6 (Tap for Full View)</p></a></div>
+      <div class="photo-card"><a href="Photo7%20(1).jpg" target="_blank"><img src="Photo7%20(1).jpg" alt="Photo 7"><p>Photo 7 (Tap for Full View)</p></a></div>
+      <div class="photo-card"><a href="Photo8%20(1).jpg" target="_blank"><img src="Photo8%20(1).jpg" alt="Photo 8"><p>Photo 8 (Tap for Full View)</p></a></div>
+      <div class="photo-card"><a href="photo9.jpg" target="_blank"><img src="photo9.jpg" alt="Photo 9"><p>Photo 9 (Tap for Full View)</p></a></div>
+      <div class="photo-card"><a href="photo10.jpg" target="_blank"><img src="photo10.jpg" alt="Photo 10"><p>Photo 10 (Tap for Full View)</p></a></div>
+    </div>
+  </section>
+
+  <section id="register">
+    <h2 class="title">Register & Contact Us</h2>
+    <div class="grid">
+      <div class="form-box">
+        <h3>Visitor & Partner Registration</h3>
+        <form onsubmit="event.preventDefault(); alert('Registration submitted!');">
+          <input type="text" placeholder="Full Name" required />
+          <input type="email" placeholder="Email Address" required />
+          <input type="text" placeholder="Country / Organization" required />
+          <select required>
+            <option value="">-- Select Tourism Pillar --</option>
+            <option>1. Religious Tourism</option>
+            <option>2. Educational Tourism</option>
+            <option>3. Cultural & Heritage Tourism</option>
+            <option>4. Medical & Mental Health Tourism</option>
+            <option>5. Investment Tourism</option>
+            <option>6. Volunteer & Philanthropic Tourism</option>
+          </select>
+          <button type="submit" class="btn" style="width:100%;">Submit Registration</button>
+        </form>
+      </div>
+      <div class="form-box" id="contact">
+        <h3>Contact Us</h3>
+        <p><strong>Location:</strong> Kigali, Rwanda</p>
+        <p><strong>Email:</strong> info@visitrwandaa.com</p>
+        <p><strong>Website:</strong> www.visitrwandaa.com</p>
+        <form onsubmit="event.preventDefault(); alert('Message sent!');" style="margin-top:12px;">
+          <input type="text" placeholder="Your Name" required />
+          <textarea rows="3" placeholder="Your Message" required></textarea>
+          <button type="submit" class="btn" style="width:100%; background:#0f5132; color:#fff;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Visit Rwanda — Holistic & Purpose-Driven Tourism</strong></p>
+    <p>© 2026 All Rights Reserved</p>
+  </footer>
+
+</body>
+                  </html>
+                                          
