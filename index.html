@@ -7,7 +7,7 @@
   <style>
     :root {
       --primary: #0f5132;
-      --primary-dark: #093320;
+      --primary-dark: #093520;
       --accent: #eab308;
       --accent-hover: #facc15;
       --bg-light: #f8fafc;
@@ -35,12 +35,12 @@
       line-height: 1.6;
     }
 
-    /* Navigation */
+    /* Header & Navigation */
     header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid #e2e8f0;
     }
@@ -80,7 +80,7 @@
       color: var(--text-dark);
       font-weight: 600;
       font-size: 14px;
-      transition: color 0.2s ease;
+      transition: color 0.2s;
     }
 
     nav a:hover {
@@ -109,11 +109,10 @@
       color: var(--white);
       padding: 70px 20px;
       overflow: hidden;
-      background: url("photo1.jpg") center/cover no-repeat;
-      background-color: var(--primary-dark);
+      background: linear-gradient(135deg, #072919, #0f5132);
     }
 
-    .hero-video {
+    .hero-bg-video {
       position: absolute;
       top: 50%;
       left: 50%;
@@ -129,7 +128,7 @@
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(rgba(9, 51, 32, 0.76), rgba(9, 51, 32, 0.85));
+      background: linear-gradient(rgba(7, 35, 22, 0.72), rgba(7, 35, 22, 0.82));
       z-index: 1;
     }
 
@@ -141,7 +140,7 @@
 
     .hero-badge {
       display: inline-block;
-      background: rgba(234, 179, 8, 0.22);
+      background: rgba(234, 179, 8, 0.18);
       border: 1px solid var(--accent);
       color: #fef08a;
       padding: 6px 16px;
@@ -154,14 +153,14 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-size: clamp(2rem, 5vw, 3.6rem);
       line-height: 1.15;
       margin-bottom: 18px;
       font-weight: 800;
     }
 
     .hero p {
-      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
       color: #e2e8f0;
       margin-bottom: 30px;
     }
@@ -174,7 +173,7 @@
     }
 
     .btn-primary, .btn-secondary {
-      padding: 13px 28px;
+      padding: 13px 26px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 15px;
@@ -202,12 +201,12 @@
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.28);
     }
 
     /* Sections */
     .section {
-      padding: 72px 20px;
+      padding: 70px 20px;
     }
 
     .section-alt {
@@ -222,13 +221,13 @@
     .section-header {
       text-align: center;
       max-width: 740px;
-      margin: 0 auto 46px;
+      margin: 0 auto 44px;
     }
 
     .section-header h2 {
       font-size: clamp(1.75rem, 3.5vw, 2.45rem);
       color: var(--primary-dark);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: 800;
     }
 
@@ -237,7 +236,7 @@
       font-size: 16px;
     }
 
-    /* Signature Cards */
+    /* Signature Experiences */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -294,45 +293,36 @@
     /* Six Pillars */
     .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
     }
 
     .pillar-card {
       background: var(--white);
       border-radius: var(--radius);
-      padding: 26px;
+      padding: 24px;
       box-shadow: var(--shadow);
       border-top: 4px solid var(--primary);
     }
 
-    .pillar-num {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      margin-bottom: 6px;
-    }
-
     .pillar-card h3 {
-      font-size: 20px;
-      margin-bottom: 10px;
       color: var(--primary-dark);
+      font-size: 18px;
+      margin-bottom: 8px;
     }
 
     .pillar-card p {
-      font-size: 14.5px;
       color: var(--text-muted);
+      font-size: 14.5px;
     }
 
-    /* Gallery */
+    /* Photo Gallery */
     .gallery-filters {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .filter-btn {
@@ -342,7 +332,7 @@
       background: var(--white);
       color: var(--text-dark);
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -353,29 +343,7 @@
       border-color: var(--primary);
     }
 
-    .gallery-section {
-      margin-bottom: 48px;
-    }
-
-    .gallery-section.hidden {
-      display: none;
-    }
-
-    .gallery-section h3 {
-      font-size: 22px;
-      border-left: 4px solid var(--primary);
-      padding-left: 12px;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .section-desc {
-      margin-bottom: 20px;
-      font-size: 15px;
-      color: var(--text-muted);
-    }
-
-    .culture-gallery {
+    .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 18px;
@@ -385,18 +353,22 @@
       position: relative;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
       cursor: pointer;
       background: #0f172a;
-      height: 280px;
+      aspect-ratio: 4 / 5;
+    }
+
+    .photo-card.hidden {
+      display: none;
     }
 
     .photo-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
       display: block;
+      transition: transform 0.35s ease;
     }
 
     .photo-card:hover img {
@@ -408,7 +380,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: linear-gradient(transparent, rgba(9, 51, 32, 0.94));
+      background: linear-gradient(transparent, rgba(9, 53, 32, 0.94));
       color: var(--white);
       padding: 32px 14px 12px;
       font-size: 13.5px;
@@ -416,48 +388,17 @@
       line-height: 1.35;
     }
 
-    /* Registration & Contact */
-    .register-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 28px;
-    }
-
-    .register-card {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: var(--white);
-      border-radius: 18px;
-      padding: 36px 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .register-card.ambassador {
-      background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    }
-
-    .register-card h3 {
-      font-size: 24px;
-      margin-bottom: 12px;
-    }
-
-    .register-card p {
-      color: #e2e8f0;
-      margin-bottom: 22px;
-      font-size: 15px;
-    }
-
-    .form-box {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .form-box input, .form-box select {
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: none;
-      font-size: 14.5px;
-      outline: none;
+    .photo-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
     }
 
     /* Lightbox Modal */
@@ -476,6 +417,62 @@
 
     #lightbox img {
       max-width: 94%;
-      max-height: 74vh;
+      max-height: 76vh;
       border-radius: 12px;
-  
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+    }
+
+    #lightbox-text {
+      color: #fef08a;
+      margin-top: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      max-width: 650px;
+    }
+
+    .lb-controls {
+      margin-top: 14px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: var(--accent);
+      color: #111827;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Registration & Contact */
+    .register-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .register-card {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: var(--white);
+      border-radius: 18px;
+      padding: 34px 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .register-card.dark {
+    
