@@ -1,294 +1,368 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visit Rwanda | Holistic & Purpose-Driven Tourism</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit Rwanda | Holistic &amp; Purpose-Driven Tourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    :root {
+      --primary: #064e3b;
+      --primary-mid: #047857;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background: #f8fafc;
-      color: #1e293b;
-      line-height: 1.6;
-      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
     }
 
+    /* Header & Navigation */
     header {
-      background: #0f5132;
-      color: #ffffff;
-      padding: 14px 5%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 6%;
+      background: rgba(6, 78, 59, 0.97);
+      backdrop-filter: blur(8px);
+      color: #fff;
       position: sticky;
       top: 0;
       z-index: 1000;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-
-    header .logo {
-      font-size: 20px;
-      font-weight: 700;
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
     }
-
-    header .logo span {
-      color: #eab308;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
+    .logo span { color: #fbbf24; }
+    nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
     nav a {
-      color: #ffffff;
+      color: #f1f5f9;
       text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
     }
+    nav a:hover { color: #fbbf24; }
 
-    nav a:hover {
-      color: #eab308;
-    }
-
+    /* Hero Section */
     .hero {
-      background: linear-gradient(135deg, #0f5132 0%, #14532d 100%);
-      color: #ffffff;
       text-align: center;
-      padding: 50px 5%;
+      padding: 5rem 6% 4.5rem;
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 55%, #065f46 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
     }
-
+    .hero-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
     .hero h1 {
-      font-size: 28px;
-      margin-bottom: 12px;
-      line-height: 1.25;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.2;
+      max-width: 850px;
+      margin: 0 auto 1.1rem;
     }
-
     .hero p {
       max-width: 720px;
-      margin: 0 auto 22px;
-      color: #e2e8f0;
-      font-size: 15px;
+      margin: 0 auto 2rem;
+      color: #d1fae5;
+      font-size: 1.08rem;
     }
-
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; }
     .btn {
       display: inline-block;
-      background: #eab308;
-      color: #1e293b;
-      padding: 11px 18px;
-      border-radius: 6px;
+      padding: 0.85rem 1.65rem;
+      background: #10b981;
+      color: #022c22;
       text-decoration: none;
-      font-weight: 700;
-      margin: 4px;
+      border-radius: 8px;
       border: none;
       cursor: pointer;
-      font-size: 14px;
-      text-align: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
     }
-
-    .btn-green {
-      background: #0f5132;
-      color: #ffffff;
-    }
-
+    .btn:hover { background: #34d399; transform: translateY(-2px); }
     .btn-light {
       background: #ffffff;
-      color: #0f5132;
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
+    .btn-light:hover { background: #fef3c7; }
 
+    /* Sections */
     section {
-      padding: 38px 5%;
-      max-width: 1140px;
-      margin: auto;
+      padding: 4rem 6%;
+      max-width: 1280px;
+      margin: 0 auto;
     }
-
+    .section-header {
+      margin-bottom: 2.25rem;
+      border-left: 5px solid var(--accent);
+      padding-left: 1rem;
+    }
     h2.title {
-      color: #0f5132;
-      text-align: center;
-      margin-bottom: 18px;
-      font-size: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
     }
 
-    .box {
-      background: #ffffff;
-      padding: 20px;
-      border-left: 4px solid #0f5132;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    /* Cards & Grids */
+    .box, .card, .form-card {
+      background: var(--surface);
+      padding: 1.75rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
     }
-
-    .box h3 {
-      color: #0f5132;
-      margin-bottom: 8px;
+    .vision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
     }
-
+    .box h3, .card h3 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 0.65rem;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.75rem;
+    }
+    .card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card:hover { transform: translateY(-4px); }
+    .card ul { padding-left: 1.2rem; margin-top: 0.75rem; }
+    .card li { margin-bottom: 0.5rem; color: var(--muted); font-size: 0.95rem; }
+    .card li strong { color: var(--text); }
+
+    /* Attractions & Wildlife Showcase */
+    .category-label {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+    .sub-heading {
+      font-size: 1.3rem;
+      color: var(--primary-mid);
+      margin: 2.5rem 0 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .attractions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.75rem;
+    }
+    .attraction-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .attraction-card:hover {
+      transform: translateY(-4px);
+      border-color: #10b981;
+    }
+    .attraction-card h4 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+    .attraction-card p {
+      font-size: 0.93rem;
+      color: var(--muted);
     }
 
-    .card {
-      background: #ffffff;
-      padding: 18px;
-      border-radius: 8px;
-      border-top: 4px solid #198754;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    .card h3 {
-      color: #0f5132;
-      margin-bottom: 8px;
-      font-size: 17px;
-    }
-
-    .card ul {
-      padding-left: 18px;
-      margin-top: 8px;
-      font-size: 14px;
-    }
-
-    .card ul li {
-      margin-bottom: 6px;
-    }
-
+    /* Matrix Table */
     .table-wrap {
       overflow-x: auto;
-      background: #ffffff;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
     }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 1rem 1.2rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #ecfdf5; color: var(--primary); font-weight: 700; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.4px; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    th, td {
-      padding: 12px;
-      border: 1px solid #e2e8f0;
-      text-align: left;
-      font-size: 13.5px;
-    }
-
-    th {
-      background: #0f5132;
-      color: #ffffff;
-    }
-
+    /* Gallery - Separated, Spaced & Named Cards */
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 15px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.25rem;
+      margin-top: 1.5rem;
     }
-
     .photo-card {
-      background: #ffffff;
-      border-radius: 8px;
+      background: var(--surface);
+      border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
-
+    .photo-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 32px -8px rgba(6, 78, 59, 0.2);
+    }
     .photo-card a {
-      display: block;
       text-decoration: none;
-      color: #1e293b;
+      color: inherit;
+      display: block;
     }
-
+    .photo-img-wrap {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      background: #e2e8f0;
+    }
     .photo-card img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
+      transition: transform 0.4s ease;
     }
-
-    .photo-card p {
-      padding: 10px;
-      font-size: 13px;
+    .photo-card:hover img {
+      transform: scale(1.05);
+    }
+    .photo-info {
+      padding: 1.15rem 1.25rem;
+    }
+    .photo-tag {
+      display: inline-block;
+      font-size: 0.75rem;
       font-weight: 700;
+      color: var(--primary-mid);
+      background: #ecfdf5;
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+      margin-bottom: 0.45rem;
+    }
+    .photo-info h4 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+    .photo-info p {
+      font-size: 0.86rem;
+      color: var(--muted);
     }
 
-    .form-card {
-      background: #ffffff;
-      padding: 22px;
-      border-radius: 10px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-      border-top: 4px solid #0f5132;
-    }
-
-    .form-card h3 {
-      color: #0f5132;
-      margin-bottom: 6px;
-      font-size: 19px;
-    }
-
-    .form-sub {
-      font-size: 13.5px;
-      color: #475569;
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 4px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 13px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 14px;
-      background: #ffffff;
-    }
-
+    /* Forms */
     .forms-stack {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
     }
-
-    @media (min-width: 860px) {
-      .forms-stack {
-        grid-template-columns: 1fr 1fr;
-        align-items: start;
-      }
+    .form-card h3 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
     }
-
-    .contact-box {
+    .form-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+    label {
+      display: block;
+      margin-top: 0.9rem;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-mid);
       background: #ffffff;
-      padding: 22px;
-      border-radius: 10px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-      margin-top: 24px;
+    }
+    button[type="submit"] {
+      margin-top: 1.4rem;
+      width: 100%;
+      color: #ffffff;
+      background: var(--primary);
+    }
+    button[type="submit"]:hover {
+      background: var(--primary-mid);
     }
 
+    /* Footer */
     footer {
-      background: #1e293b;
-      color: #cbd5e1;
       text-align: center;
-      padding: 25px 5%;
-      margin-top: 30px;
-      font-size: 13.5px;
+      padding: 2.5rem 6%;
+      background: #022c22;
+      color: #d1fae5;
+      font-size: 0.95rem;
+      margin-top: 2rem;
     }
+    footer a {
+      color: #fbbf24;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -298,41 +372,55 @@
     <nav>
       <a href="#vision">Vision</a>
       <a href="#pillars">6 Pillars</a>
+      <a href="#attractions">Ibyiza Nyaburanga &amp; Wildlife</a>
       <a href="#matrix">Impact</a>
-      <a href="#gallery">Images</a>
-      <a href="#forms">Forms & Membership</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#forms">Forms &amp; Membership</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <div class="hero">
-    <h1>Holistic & Purpose-Driven Tourism in Rwanda</h1>
-    <p>Expanding travel beyond sightseeing into faith, education, heritage, healing, investment, and community empowerment.</p>
-    <a href="#visitor-membership-form" class="btn">Visitor & Membership</a>
-    <a href="#promote-rwanda-form" class="btn btn-light">Promote Rwanda</a>
+    <div class="hero-badge">Land of a Thousand Hills &bull; Purpose-Driven Travel</div>
+    <h1>Holistic &amp; Purpose-Driven Tourism in Rwanda</h1>
+    <p>Expanding travel beyond sightseeing into faith, education, heritage, healing, investment, wildlife conservation, and community empowerment.</p>
+    <div class="hero-actions">
+      <a href="#visitor-membership-form" class="btn">Visitor &amp; Membership</a>
+      <a href="#promote-rwanda-form" class="btn btn-light">Promote Rwanda</a>
+    </div>
   </div>
 
+  <!-- Executive Summary & Core Vision -->
   <section id="vision">
-    <h2 class="title">Executive Summary & Core Vision</h2>
-    <div class="box">
-      <h3>Executive Summary</h3>
-      <p>Traditional tourism often centers solely on leisure and wildlife. This framework expands Rwanda's tourism value proposition into six high-impact pillars: <strong>Religious, Educational, Cultural & Heritage, Medical & Mental Health, Investment, and Volunteer & Philanthropic Tourism</strong>. Together, these pillars create meaningful journeys that foster spiritual renewal, knowledge exchange, emotional recovery, economic growth, and sustainable community support.</p>
+    <div class="section-header">
+      <h2 class="title">Executive Summary &amp; Core Vision</h2>
+      <p class="section-subtitle">Connecting meaningful journeys with measurable social, cultural, and economic transformation.</p>
     </div>
-    <div class="box">
-      <h3>Core Vision</h3>
-      <p>To connect local communities, institutions, and international visitors through structured, purpose-driven travel experiences that deliver measurable social, health, cultural, and economic benefits.</p>
+    <div class="vision-grid">
+      <div class="box">
+        <h3>Executive Summary</h3>
+        <p>Traditional tourism often centers solely on leisure and wildlife. This framework expands Rwanda's tourism value proposition into six high-impact pillars: <strong>Religious, Educational, Cultural &amp; Heritage, Medical &amp; Mental Health, Investment, and Volunteer &amp; Philanthropic Tourism</strong>. Together, these pillars create meaningful journeys that foster spiritual renewal, knowledge exchange, emotional recovery, economic growth, and sustainable community support.</p>
+      </div>
+      <div class="box">
+        <h3>Core Vision</h3>
+        <p>To connect local communities, institutions, and international visitors through structured, purpose-driven travel experiences that deliver measurable social, health, cultural, and economic benefits across every region of Rwanda.</p>
+      </div>
     </div>
   </section>
 
+  <!-- The Six Pillars -->
   <section id="pillars">
-    <h2 class="title">The Six Pillars of Purpose-Driven Tourism</h2>
+    <div class="section-header">
+      <h2 class="title">The Six Pillars of Purpose-Driven Tourism</h2>
+      <p class="section-subtitle">Six structured pathways designed for transformative travel in Rwanda.</p>
+    </div>
     <div class="grid">
       <div class="card">
         <h3>1. Religious Tourism</h3>
         <p>Traveling to sacred sites and participating in faith-based gatherings for spiritual growth, worship, and fellowship.</p>
         <ul>
-          <li><strong>Sacred & Pilgrimage Sites:</strong> Visiting holy landmarks such as Kibeho and other historically significant religious destinations.</li>
-          <li><strong>Mass Prayers & Conventions:</strong> Attending large-scale prayer gatherings (including in Ruhango and beyond), fellowships, and Christian conferences.</li>
+          <li><strong>Sacred &amp; Pilgrimage Sites:</strong> Visiting holy landmarks such as Kibeho and other historically significant religious destinations.</li>
+          <li><strong>Mass Prayers &amp; Conventions:</strong> Attending large-scale prayer gatherings (including in Ruhango and beyond), fellowships, and Christian conferences.</li>
           <li><strong>Spiritual Enrichment:</strong> Participating in spiritual retreats, worship services, offerings, and gospel music concerts.</li>
         </ul>
       </div>
@@ -340,40 +428,40 @@
         <h3>2. Educational Tourism</h3>
         <p>Traveling with the primary purpose of gaining knowledge, conducting research, and learning through direct observation and experience.</p>
         <ul>
-          <li><strong>Historical Transformation:</strong> Studying the history of Rwanda—its journey of unity and reconciliation, governance, and national development.</li>
-          <li><strong>Natural Attractions & Ecology:</strong> Exploring national parks, lakes, mountains, and wildlife to study geography, biodiversity, and conservation.</li>
-          <li><strong>Academic & Institutional Visits:</strong> School study tours, academic field trips, workshops, and visits to industries and technology hubs.</li>
+          <li><strong>Historical Transformation:</strong> Studying the history of Rwanda &mdash; its journey of unity and reconciliation, governance, and national development.</li>
+          <li><strong>Natural Attractions &amp; Ecology:</strong> Exploring national parks, lakes, mountains, and wildlife to study geography, biodiversity, and conservation.</li>
+          <li><strong>Academic &amp; Institutional Visits:</strong> School study tours, academic field trips, workshops, and visits to industries and technology hubs.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>3. Cultural & Heritage Tourism</h3>
+        <h3>3. Cultural &amp; Heritage Tourism</h3>
         <p>Visiting places and experiencing activities that showcase traditional culture, royal history, and national heritage.</p>
         <ul>
-          <li><strong>Royal History & Monarchy:</strong> Exploring the history of Rwandan kings, heritage museums, and royal palaces (such as the King's Palace in Nyanza).</li>
+          <li><strong>Royal History &amp; Monarchy:</strong> Exploring the history of Rwandan kings, heritage museums, and royal palaces (such as the King's Palace at Rukari in Nyanza).</li>
           <li><strong>Traditional Performing Arts:</strong> Experiencing traditional dances (Intore), poetry, storytelling, and Rwandan arts.</li>
-          <li><strong>Indigenous Lifestyle & Crafts:</strong> Learning about traditional daily life, pottery, ironwork, basket weaving, and cultural festivals.</li>
+          <li><strong>Indigenous Lifestyle &amp; Crafts:</strong> Learning about traditional daily life, pottery, ironwork, basket weaving, and cultural festivals.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>4. Medical & Mental Health Tourism</h3>
+        <h3>4. Medical &amp; Mental Health Tourism</h3>
         <p>Traveling to access healthcare services, mental health treatment, and peaceful environments that promote physical and emotional recovery.</p>
         <ul>
           <li><strong>Treating Depression:</strong> Providing psychological counseling, psychotherapy, mental health care, and structured healing programs in serene environments.</li>
-          <li><strong>General & Specialized Healthcare:</strong> Accessing medical treatment, specialist consultations, and routine health check-ups at accredited hospitals and clinics.</li>
-          <li><strong>Wellness & Rehabilitation:</strong> Participating in wellness retreats, stress-relief programs, physical therapy, and holistic recovery services.</li>
+          <li><strong>General &amp; Specialized Healthcare:</strong> Accessing medical treatment, specialist consultations, and routine health check-ups at accredited hospitals and clinics.</li>
+          <li><strong>Wellness &amp; Rehabilitation:</strong> Participating in wellness retreats, stress-relief programs, physical therapy, and holistic recovery services.</li>
         </ul>
       </div>
       <div class="card">
         <h3>5. Investment Tourism</h3>
         <p>Business-oriented travel by investors and entrepreneurs to explore opportunities, meet stakeholders, and make informed investment decisions.</p>
         <ul>
-          <li><strong>Sector & Site Tours:</strong> Visiting active projects, Special Economic Zones (SEZs), infrastructure, agriculture, mining, ICT, hospitality, and tourism.</li>
+          <li><strong>Sector &amp; Site Tours:</strong> Visiting active projects, Special Economic Zones (SEZs), infrastructure, agriculture, mining, ICT, hospitality, and tourism.</li>
           <li><strong>Stakeholder Networking:</strong> Engaging directly with government institutions, development boards, and local business partners.</li>
-          <li><strong>Market & Regulatory Assessment:</strong> Reviewing investment laws, tax incentives, market stability, and long-term return potential.</li>
+          <li><strong>Market &amp; Regulatory Assessment:</strong> Reviewing investment laws, tax incentives, market stability, and long-term return potential.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>6. Volunteer & Philanthropic Tourism</h3>
+        <h3>6. Volunteer &amp; Philanthropic Tourism</h3>
         <p>Travel that connects individuals and organizations willing to offer support with communities in need, fostering mutual aid and sustainable empowerment.</p>
         <ul>
           <li><strong>Giving Support:</strong> Donating resources, volunteering time and professional skills, building community infrastructure, mentoring, and funding local projects.</li>
@@ -384,14 +472,154 @@
     </div>
   </section>
 
+  <!-- Ibyiza Nyaburanga, Pariki, Inyamaswa n'Amateka -->
+  <section id="attractions">
+    <div class="section-header">
+      <h2 class="title">Ibyiza Nyaburanga, Pariki n'Umurage w'u Rwanda</h2>
+      <p class="section-subtitle">Explore Rwanda's iconic natural wonders, national parks, wildlife, canopy walkway, hot springs, royal heritage, and classic motorcade exhibitions.</p>
+    </div>
+
+    <!-- 1. Pariki, Amashyuza, Kanopi n'Umurage -->
+    <h3 class="sub-heading">1. Iconic Destinations, Parks, Hot Springs &amp; Heritage Sites</h3>
+    <div class="attractions-grid">
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Natural Thermal Springs</span>
+          <h4>Amashyuza (Bugarama &amp; Nyamyumba Hot Springs)</h4>
+          <p>Naturally heated geothermal mineral waters in Rusizi (Bugarama) and along the shores of Lake Kivu in Rubavu (Nyamyumba), renowned for relaxation, wellness, and geological wonder.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Royal Heritage</span>
+          <h4>Nyanza &amp; Rukari King's Palace Museum</h4>
+          <p>The historic seat of Rwanda's monarchy at Rukari in Nyanza, featuring the reconstructed traditional royal residence, sacred Inyambo long-horned cattle, and centuries of royal history.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Volcanic Mountains</span>
+          <h4>Pariki y'Igihugu y'Ibirunga (Volcanoes National Park)</h4>
+          <p>Home to the majestic Virunga volcanic chain (Karisimbi, Bisoke, Muhabura, Gahinga, Sabyinyo), misty bamboo forests, and world-famous mountain gorilla trekking experiences.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Savannah &amp; Big Five</span>
+          <h4>Pariki y'Igihugu y'Akagera (Akagera National Park)</h4>
+          <p>Eastern Rwanda's expansive savannah, wetland, and lake ecosystem offering classic game drives, boat safaris on Lake Ihema, and sightings of Africa's Big Five.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Ancient Rainforest</span>
+          <h4>Pariki y'Igihugu ya Nyungwe (Nyungwe Forest National Park)</h4>
+          <p>One of Africa's oldest montane rainforests, rich in biodiversity, waterfalls, chimpanzees, 13 primate species, and hundreds of endemic bird and orchid species.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Treetop Adventure</span>
+          <h4>Ikiraro cyo mu Bushorishori (Nyungwe Canopy Walkway)</h4>
+          <p>A breathtaking 160-meter suspension bridge suspended 70 meters above the ancient Nyungwe forest floor, offering panoramic views of the rainforest canopy and wildlife.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Classic Motorcade &amp; Culture</span>
+          <h4>Urugendo rw'Imodoka za Kera Zishoreranye (Vintage Cars Convoy)</h4>
+          <p>An iconic convoy of classic and vintage automobiles cruising together in formation, celebrating automotive heritage, elegance, and curated cultural road-trip tourism across Rwanda.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Inyamaswa z'Agasozi (Wildlife) -->
+    <h3 class="sub-heading">2. Rwanda's Remarkable Wildlife (Inyamaswa Nyaburanga)</h3>
+    <div class="attractions-grid">
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Virunga Primates</span>
+          <h4>Ingagi zo mu Birunga (Mountain Gorillas)</h4>
+          <p>Endangered gentle giants inhabiting the misty slopes of Volcanoes National Park, offering one of the world's most intimate and transformative wildlife encounters.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Savannah Giants</span>
+          <h4>Inzovu (African Elephants)</h4>
+          <p>Majestic herds roaming the savannah plains and lakeside woodlands of Akagera National Park, symbolizing strength, family bonds, and conservation success.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Big Five Predator</span>
+          <h4>Intare (African Lions)</h4>
+          <p>Thriving prides of lions in Akagera National Park, delivering unforgettable sunrise and sunset safari encounters across Rwanda's eastern plains.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Forest Primates</span>
+          <h4>Inkende n'Inguge (Monkeys, Golden Monkeys &amp; Chimpanzees)</h4>
+          <p>Playful golden monkeys in the Virunga bamboo zone alongside chimpanzees, colobus monkeys, and L'Hoest's monkeys swinging through Nyungwe's ancient trees.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Big Five Herbivore</span>
+          <h4>Imbogo (Cape Buffaloes)</h4>
+          <p>Powerful herds of Cape buffaloes grazing near the wetlands and lakes of Akagera National Park, forming a vital part of Rwanda's Big Five safari experience.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Graceful Antelope</span>
+          <h4>Impala (Impalas)</h4>
+          <p>Agile, reddish-brown antelopes known for their extraordinary leaps across the open grasslands and acacia woodlands of Akagera.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Forest &amp; Bush Antelope</span>
+          <h4>Isha (Duikers &amp; Bushbucks)</h4>
+          <p>Elusive and graceful forest antelopes inhabiting the shaded trails of Nyungwe, Volcanoes, and Akagera parks.</p>
+        </div>
+      </div>
+
+      <div class="attraction-card">
+        <div>
+          <span class="category-label">Striped Savannah Icon</span>
+          <h4>Imparage (Plains Zebras)</h4>
+          <p>Striking black-and-white striped zebras grazing in family herds across Akagera's rolling hills and lakeside plains.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary Matrix -->
   <section id="matrix">
-    <h2 class="title">Summary Matrix & Expected Impact</h2>
+    <div class="section-header">
+      <h2 class="title">Summary Matrix &amp; Expected Impact</h2>
+      <p class="section-subtitle">Overview of destinations, activities, and measurable outcomes per tourism pillar.</p>
+    </div>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>Tourism Pillar</th>
-            <th>Key Destinations & Activities</th>
+            <th>Key Destinations &amp; Activities</th>
             <th>Primary Impact</th>
           </tr>
         </thead>
@@ -403,17 +631,17 @@
           </tr>
           <tr>
             <td><strong>Educational Tourism</strong></td>
-            <td>Historical sites, national parks, lakes, schools, and industry hubs</td>
+            <td>Historical sites, Virunga, Nyungwe Canopy, Akagera, schools &amp; hubs</td>
             <td>Knowledge transfer, historical awareness, environmental stewardship</td>
           </tr>
           <tr>
-            <td><strong>Cultural & Heritage</strong></td>
-            <td>Nyanza Royal Palace, heritage museums, Intore dance, local crafts</td>
+            <td><strong>Cultural &amp; Heritage</strong></td>
+            <td>Nyanza &amp; Rukari Royal Palace, Intore dance, vintage cars convoy, crafts</td>
             <td>Preservation of royal history, traditions, and artisan livelihoods</td>
           </tr>
           <tr>
-            <td><strong>Medical & Mental Health</strong></td>
-            <td>Depression recovery programs, counseling centers, wellness retreats</td>
+            <td><strong>Medical &amp; Mental Health</strong></td>
+            <td>Amashyuza thermal springs, depression recovery programs, wellness retreats</td>
             <td>Emotional healing, mental health support, physical recovery</td>
           </tr>
           <tr>
@@ -422,7 +650,7 @@
             <td>Foreign and domestic capital inflow, job creation, partnerships</td>
           </tr>
           <tr>
-            <td><strong>Volunteer & Mutual Aid</strong></td>
+            <td><strong>Volunteer &amp; Mutual Aid</strong></td>
             <td>Community projects, medical/education aid, skill-sharing programs</td>
             <td>Two-way support, poverty reduction, community resilience</td>
           </tr>
@@ -431,45 +659,152 @@
     </div>
   </section>
 
+  <!-- Gallery: Amafoto yatandukanyijwe kandi ahabwa amazina -->
   <section id="gallery">
-    <h2 class="title">Explore Rwanda in Pictures (Tap Image for Full Size)</h2>
+    <div class="section-header">
+      <h2 class="title">Explore Rwanda in Pictures (Tap Any Card for Full Size)</h2>
+      <p class="section-subtitle">Curated visual highlights showcasing Rwanda's natural beauty, heritage, wildlife, and hospitality.</p>
+    </div>
     <div class="gallery">
-      <div class="photo-card"><a href="photo1.jpg" target="_blank"><img src="photo1.jpg" alt="Photo 1"><p>Photo 1 (Tap for Full View)</p></a></div>
-      <div class="photo-card"><a href="Photo2%20(1).jpg" target="_blank"><img src="Photo2%20(1).jpg" alt="Photo 2"><p>Photo 2 (Tap for Full View)</p></a></div>
-      <div class="photo-card"><a href="Photo3%20(2).jpg" target="_blank"><img src="Photo3%20(2).jpg" alt="Photo 3"><p>Photo 3 (Tap for Full View)</p></a></div>
-      <div class="photo-card"><a href="Photo4%20(1).jpg" target="_blank"><img src="Photo4%20(1).jpg" alt="Photo 4"><p>Photo 4 (Tap for Full View)</p></a></div>
-      <div class="photo-card"><a href="Photo5%20(1).jpg" target="_blank"><img src="Photo5%20(1).jpg" alt="Photo 5"><p>Photo 5 (Tap for Full View)</p></a></div>
-      <div class="photo-card"><a href="Photo6%20(1).jpg" target="_blank"><img src="Photo6%20(1).jpg" alt="Photo 6"><p>Photo 6 (Tap for Full View)</p></a></div>
-      <div class="photo-card"><a href="Photo7%20(1).jpg" target="_blank"><img src="Photo7%20(1).jpg" alt="Photo 7"><p>Photo 7 (Tap for Full View)</p></a></div>
-      <div class="photo-card"><a href="Photo8%20(1).jpg" target="_blank"><img src="Photo8%20(1).jpg" alt="Photo 8"><p>Photo 8 (Tap for Full View)</p></a></div>
-      <div class="photo-card"><a href="photo9.jpg" target="_blank"><img src="photo9.jpg" alt="Photo 9"><p>Photo 9 (Tap for Full View)</p></a></div>
-      <div class="photo-card"><a href="photo10.jpg" target="_blank"><img src="photo10.jpg" alt="Photo 10"><p>Photo 10 (Tap for Full View)</p></a></div>
+      <div class="photo-card">
+        <a href="photo1.jpg" target="_blank" rel="noopener noreferrer">
+          <div class="photo-img-wrap"><img src="photo1.jpg" alt="Ingagi zo mu Birunga - Mountain Gorillas in Volcanoes National Park"></div>
+          <div class="photo-info">
+            <span class="photo-tag">Volcanoes National Park</span>
+            <h4>Ingagi zo mu Birunga (Mountain Gorillas)</h4>
+            <p>Tap card to view full-resolution photo</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="photo-card">
+        <a href="Photo2%20(1).jpg" target="_blank" rel="noopener noreferrer">
+          <div class="photo-img-wrap"><img src="Photo2%20(1).jpg" alt="Ingoro y'Umwami i Nyanza no mu Rukari - King's Palace Museum"></div>
+          <div class="photo-info">
+            <span class="photo-tag">Royal Heritage</span>
+            <h4>Nyanza &amp; Rukari Royal Palace</h4>
+            <p>Tap card to view full-resolution photo</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="photo-card">
+        <a href="Photo3%20(2).jpg" target="_blank" rel="noopener noreferrer">
+          <div class="photo-img-wrap"><img src="Photo3%20(2).jpg" alt="Ikiraro cyo mu Bushorishori muri Nyungwe - Nyungwe Canopy Walkway"></div>
+          <div class="photo-info">
+            <span class="photo-tag">Nyungwe Forest</span>
+            <h4>Nyungwe Canopy Walkway (Kanopi)</h4>
+            <p>Tap card to view full-resolution photo</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="photo-card">
+        <a href="Photo4%20(1).jpg" target="_blank" rel="noopener noreferrer">
+          <div class="photo-img-wrap"><img src="Photo4%20(1).jpg" alt="Inzovu, Intare n'Imbogo muri Pariki y'Akagera - Akagera Safari"></div>
+          <div class="photo-info">
+            <span class="photo-tag">Akagera National Park</span>
+            <h4>Akagera Big Five (Inzovu, Intare &amp; Imbogo)</h4>
+            <p>Tap card to view full-resolution photo</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="photo-card">
+        <a href="Photo5%20(1).jpg" target="_blank" rel="noopener noreferrer">
+          <div class="photo-img-wrap"><img src="Photo5%20(1).jpg" alt="Imparage, Impala n'Isha muri Pariki y'Akagera - Zebras & Antelopes"></div>
+          <div class="photo-info">
+            <span class="photo-tag">Savannah Wildlife</span>
+            <h4>Imparage, Impala &amp; Isha (Zebras &amp; Antelopes)</h4>
+            <p>Tap card to view full-resolution photo</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="photo-card">
+        <a href="Photo6%20(1).jpg" target="_blank" rel="noopener noreferrer">
+          <div class="photo-img-wrap"><img src="Photo6%20(1).jpg" alt="Amashyuza ya Bugarama na Nyamyumba - Rwanda Natural Hot Springs"></div>
+          <div class="photo-info">
+            <span class="photo-tag">Wellness &amp; Nature</span>
+            <h4>Amashyuza Natural Hot Springs</h4>
+            <p>Tap card to view full-resolution photo</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="photo-card">
+        <a href="Photo7%20(1).jpg" target="_blank" rel="noopener noreferrer">
+          <div class="photo-img-wrap"><img src="Photo7%20(1).jpg" alt="Inkende n'Inguge zo mu mashyamba y'u Rwanda - Primates & Golden Monkeys"></div>
+          <div class="photo-info">
+            <span class="photo-tag">Forest Biodiversity</span>
+            <h4>Inkende &amp; Golden Monkeys</h4>
+            <p>Tap card to view full-resolution photo</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="photo-card">
+        <a href="Photo8%20(1).jpg" target="_blank" rel="noopener noreferrer">
+          <div class="photo-img-wrap"><img src="Photo8%20(1).jpg" alt="Urugendo rw'imodoka za kera zishoreranye - Classic Vintage Cars Convoy"></div>
+          <div class="photo-info">
+            <span class="photo-tag">Motorcade Heritage</span>
+            <h4>Imodoka za Kera Zishoreranye (Vintage Convoy)</h4>
+            <p>Tap card to view full-resolution photo</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="photo-card">
+        <a href="photo9.jpg" target="_blank" rel="noopener noreferrer">
+          <div class="photo-img-wrap"><img src="photo9.jpg" alt="Imisozi y'Ibirunga n'ibiyaga by'u Rwanda - Virunga Mountains & Landscapes"></div>
+          <div class="photo-info">
+            <span class="photo-tag">Scenic Landscapes</span>
+            <h4>Imisozi y'Ibirunga (Virunga Peaks)</h4>
+            <p>Tap card to view full-resolution photo</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="photo-card">
+        <a href="photo10.jpg" target="_blank" rel="noopener noreferrer">
+          <div class="photo-img-wrap"><img src="photo10.jpg" alt="Umuco Nyarwanda n'ubukerarugendo bufite intego - Rwandan Culture & Hospitality"></div>
+          <div class="photo-info">
+            <span class="photo-tag">Culture &amp; Community</span>
+            <h4>Rwandan Culture &amp; Purpose-Driven Hospitality</h4>
+            <p>Tap card to view full-resolution photo</p>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
 
+  <!-- Forms -->
   <section id="forms">
-    <h2 class="title">Registration, Membership & Promote Rwanda</h2>
+    <div class="section-header">
+      <h2 class="title">Registration, Membership &amp; Promote Rwanda</h2>
+      <p class="section-subtitle">Join as a visitor, institutional partner, community member, or Rwanda promotional ambassador.</p>
+    </div>
     <div class="forms-stack">
 
       <!-- Form 1: Visitor, Partner & Membership -->
       <div class="form-card" id="visitor-membership-form">
-        <h3>1. Visitor, Partner & Membership Form</h3>
+        <h3>1. Visitor, Partner &amp; Membership Form</h3>
         <p class="form-sub">Register for purpose-driven travel, partnerships, or join our community membership.</p>
         <form action="https://formsubmit.co/peacefounderltd4@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New Visitor / Membership Registration - Visit Rwanda" />
-          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_subject" value="New Visit Rwanda Registration / Membership">
+          <input type="hidden" name="_captcha" value="false">
 
           <label for="v-name">Full Name</label>
-          <input type="text" id="v-name" name="Full_Name" placeholder="Enter your full name" required />
+          <input type="text" id="v-name" name="Full_Name" placeholder="Enter your full name" required>
 
           <label for="v-email">Email Address</label>
-          <input type="email" id="v-email" name="Email" placeholder="example@email.com" required />
+          <input type="email" id="v-email" name="Email" placeholder="example@email.com" required>
 
           <label for="v-phone">Phone / WhatsApp Number</label>
-          <input type="text" id="v-phone" name="Phone_WhatsApp" placeholder="+250 ..." required />
+          <input type="text" id="v-phone" name="Phone_WhatsApp" placeholder="+250 ..." required>
 
-          <label for="v-country">Country & Organization</label>
-          <input type="text" id="v-country" name="Country_Organization" placeholder="e.g., Rwanda / Organization" required />
+          <label for="v-country">Country &amp; Organization</label>
+          <input type="text" id="v-country" name="Country_Organization" placeholder="e.g., Rwanda / Organization" required>
 
           <label for="v-membership">Membership Type</label>
           <select id="v-membership" name="Membership_Type" required>
@@ -480,44 +815,70 @@
             <option value="Visitor / Inquiry Only">Visitor / Inquiry Only</option>
           </select>
 
-          <label for="v-pillar">Primary Tourism Pillar</label>
+          <label for="v-pillar">Primary Tourism Pillar / Destination</label>
           <select id="v-pillar" name="Tourism_Pillar" required>
             <option value="">-- Select Tourism Pillar --</option>
-            <option value="1. Religious Tourism">1. Religious Tourism</option>
+            <option value="1. Religious Tourism">1. Religious Tourism (Kibeho, Ruhango)</option>
             <option value="2. Educational Tourism">2. Educational Tourism</option>
-            <option value="3. Cultural & Heritage Tourism">3. Cultural & Heritage Tourism</option>
-            <option value="4. Medical & Mental Health Tourism">4. Medical & Mental Health Tourism</option>
+            <option value="3. Cultural &amp; Heritage Tourism">3. Cultural &amp; Heritage (Nyanza, Rukari, Vintage Cars)</option>
+            <option value="4. Medical &amp; Mental Health Tourism">4. Medical &amp; Mental Health (Amashyuza &amp; Wellness)</option>
             <option value="5. Investment Tourism">5. Investment Tourism</option>
-            <option value="6. Volunteer & Philanthropic Tourism">6. Volunteer & Philanthropic Tourism</option>
+            <option value="6. Volunteer &amp; Philanthropic Tourism">6. Volunteer &amp; Philanthropic Tourism</option>
+            <option value="7. Wildlife &amp; National Parks">7. Wildlife &amp; Parks (Virunga, Akagera, Nyungwe Canopy)</option>
           </select>
 
           <label for="v-notes">Notes or Goals</label>
           <textarea id="v-notes" name="Notes" rows="3" placeholder="Tell us about your trip, partnership, or membership goal..."></textarea>
 
-          <button type="submit" class="btn" style="width:100%;">Submit Registration & Membership</button>
+          <button type="submit" class="btn">Submit Registration &amp; Membership</button>
         </form>
       </div>
 
       <!-- Form 2: Promote Rwanda -->
       <div class="form-card" id="promote-rwanda-form">
-        <h3>2. Promote Rwanda Form (Ambassadors & Creators)</h3>
+        <h3>2. Promote Rwanda Form (Ambassadors &amp; Creators)</h3>
         <p class="form-sub">Apply to showcase and promote Rwanda through Visit Rwanda across all key categories.</p>
         <form action="https://formsubmit.co/peacefounderltd4@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New Promote Rwanda Application - Visit Rwanda" />
-          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_subject" value="New Promote Rwanda Ambassador / Creator Application">
+          <input type="hidden" name="_captcha" value="false">
 
           <label for="p-name">Full Name / Brand or Stage Name</label>
-          <input type="text" id="p-name" name="Promoter_Name" placeholder="Your full name or public name" required />
+          <input type="text" id="p-name" name="Promoter_Name" placeholder="Your full name or public name" required>
 
           <label for="p-email">Email Address</label>
-          <input type="email" id="p-email" name="Promoter_Email" placeholder="example@email.com" required />
+          <input type="email" id="p-email" name="Promoter_Email" placeholder="example@email.com" required>
 
           <label for="p-phone">Phone / WhatsApp Number</label>
-          <input type="text" id="p-phone" name="Promoter_Phone" placeholder="+250 ..." required />
+          <input type="text" id="p-phone" name="Promoter_Phone" placeholder="+250 ..." required>
 
           <label for="p-category">Your Category / Role</label>
           <select id="p-category" name="Promoter_Category" required>
             <option value="">-- Select Your Category --</option>
             <option value="Football Players">Football Players (Abakinnyi b'umupira / football)</option>
-            <option value="Film Actors / Creators">Film Actors & Creators (Abakinnyi ba film)</option>
-            <option value="Artists /
+            <option value="Film Actors / Creators">Film Actors &amp; Creators (Abakinnyi ba film)</option>
+            <option value="Musicians / Performing Artists">Musicians &amp; Performing Artists (Abahanzi)</option>
+            <option value="Content Creators / Influencers">Content Creators &amp; Influencers</option>
+            <option value="Classic Car Owners / Motorcade">Classic Car Owners / Vintage Convoy</option>
+            <option value="Diaspora / Community Ambassador">Diaspora / Community Ambassador</option>
+          </select>
+
+          <label for="p-platform">Social Media / Portfolio Link</label>
+          <input type="url" id="p-platform" name="Social_Link" placeholder="https://...">
+
+          <label for="p-message">How would you like to promote Rwanda?</label>
+          <textarea id="p-message" name="Promotion_Idea" rows="3" placeholder="Share your campaign ideas, audience, or focus pillar..."></textarea>
+
+          <button type="submit" class="btn">Submit Ambassador Application</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p><strong>Visit Rwanda &mdash; Holistic &amp; Purpose-Driven Tourism</strong></p>
+    <p>Contact: <a href="mailto:peacefounderltd4@gmail.com">peacefounderltd4@gmail.com</a></p>
+  </footer>
+
+</body>
+</html>
