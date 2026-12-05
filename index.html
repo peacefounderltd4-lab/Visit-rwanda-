@@ -697,3 +697,148 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 });
 </script>
+      <style>
+  .photo-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    background: #000;
+  }
+  .photo-wrapper img {
+    display: block;
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .photo-wrapper:hover img {
+    transform: scale(1.05);
+  }
+  .photo-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(10, 54, 34, 0.92));
+    color: #ffffff;
+    padding: 28px 14px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  #rwandaLightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 9999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+  #rwandaLightbox img {
+    max-width: 95%;
+    max-height: 78vh;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  }
+  #rwandaLightboxCaption {
+    color: #fef08a;
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    max-width: 600px;
+  }
+  #rwandaLightboxClose {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    background: #eab308;
+    color: #111827;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+  }
+</style>
+
+<div id="rwandaLightbox">
+  <button id="rwandaLightboxClose">✕ Funga</button>
+  <img id="rwandaLightboxImg" src="" alt="">
+  <div id="rwandaLightboxCaption"></div>
+</div>
+
+<script>
+window.addEventListener("load", function() {
+  const descriptions = [
+    "Traditional Rwandan Wedding – Umukwe n'Umugeni mu Mushanana",
+    "Royal Blue Mushanana – Ubwiza bw'Umuco Nyarwanda",
+    "Purple Traditional Mushanana – Imyambaro Gakondo y'Ubukwe",
+    "Olive Green Bridesmaids – Abakobwa Bambaye Imishanana",
+    "Cream & Burgundy Attire – Umuco n'Ubusabane mu Bukwe",
+    "Bridal Celebration – Ibyishimo by'Ubukwe bwa Kinyarwanda",
+    "Golden Traditional Jewelry – Imitako Gakondo ya Kinyarwanda",
+    "White & Gold Mushanana – Ubwiza n'Icyubahiro mu Muco",
+    "Blush Pink Mushanana – Abambariye Umugeni mu Muco",
+    "Amber Gold & Black Attire – Umurage w'Imyambarire Nyarwanda",
+    "King's Palace Museum – Ingoro y'Umwami i Rukari, Nyanza",
+    "Intore Cultural Dancers – Imbyino Gakondo ku Ngoro y'Umwami",
+    "Traditional Royal Huts – Inzu za Kinyarwanda i Nyanza",
+    "Royal Compound Architecture – Imyubakire y'Ingoro y'Umwami",
+    "Heritage Visit at Nyanza – Gusura Amateka y'u Rwanda",
+    "Cultural Experience at Rukari – Umurage w'Abami b'u Rwanda",
+    "Akagera Waterhole – Imparage Zinywa Amazi muri Akagera",
+    "Akagera Savannah Plains – Imparage Zirisha mu Bwatsi",
+    "Wildlife in Akagera – Ubwiza bw'Inyamaswa muri Pariki",
+    "Zebras of Akagera – Ubukerarugendo muri Pariki y'Akagera",
+    "Masai Giraffe – Twiga mu Kibaya cya Pariki y'Akagera",
+    "King of the Savannah – Intare muri Pariki y'Akagera",
+    "African Elephants – Inzovu ku Nkombe z'Ikiyaga muri Akagera",
+    "Zebra Family – Umuryango w'Imparage mu Rwanda",
+    "Lakeside Elephants – Inzovu Zitembera ku Kiyaga cya Ihema",
+    "Nyungwe Golden Monkey – Inkende ya Golden Monkey muri Nyungwe",
+    "Topi Antelopes – Inyamanswa ku Gasozi ka Akagera",
+    "Giraffe & Thousand Hills – Twiga imbere y'Imisozi Igihumbi",
+    "Lake Ihema Wildlife – Imparage iruhande rw'Ikiyaga cya Ihema"
+  ];
+
+  const lightbox = document.getElementById("rwandaLightbox");
+  const lbImg = document.getElementById("rwandaLightboxImg");
+  const lbCap = document.getElementById("rwandaLightboxCaption");
+  const lbClose = document.getElementById("rwandaLightboxClose");
+
+  const galleryImgs = document.querySelectorAll(".culture-gallery img");
+  galleryImgs.forEach((img, i) => {
+    const text = descriptions[i] || img.alt || ("Visit Rwanda – Photo " + (i + 1));
+    
+    const wrapper = document.createElement("div");
+    wrapper.className = "photo-wrapper";
+    
+    const label = document.createElement("div");
+    label.className = "photo-label";
+    label.textContent = text;
+    
+    img.parentNode.insertBefore(wrapper, img);
+    wrapper.appendChild(img);
+    wrapper.appendChild(label);
+
+    wrapper.addEventListener("click", function() {
+      lbImg.src = img.src;
+      lbCap.textContent = text;
+      lightbox.style.display = "flex";
+    });
+  });
+
+  lbClose.addEventListener("click", () => lightbox.style.display = "none");
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.style.display = "none";
+  });
+});
+</script>
+
