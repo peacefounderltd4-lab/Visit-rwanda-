@@ -1061,5 +1061,75 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 });
 </script>
+      <!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urubuga Rwange</title>
+  <style>
+    /* Iyi CSS ishyira video zose hejuru ku murongo umwe */
+    .top-video-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+
+    .video-box {
+      flex: 1 1 300px; /* Ituma zingana kandi zikishyira ku murongo */
+      max-width: 400px;
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 250px;
+      object-fit: cover; /* Bituma video zuzura neza mu kadirishya */
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Igice cyo hejuru kirimo video zose -->
+  <header class="top-video-section">
+    
+    <!-- Video ya 1: Zebras -->
+    <div class="video-box">
+      <video controls autoplay muted loop playsinline>
+        <source src="videos/video1.mp4" type="video/mp4">
+        Browser yawe ntibasha kwerekana iyi video.
+      </video>
+    </div>
+
+    <!-- Video ya 2: Ikiraro mu ishyamba -->
+    <div class="video-box">
+      <video controls autoplay muted loop playsinline>
+        <source src="videos/video2.mp4" type="video/mp4">
+        Browser yawe ntibasha kwerekana iyi video.
+      </video>
+    </div>
+
+    <!-- Video ya 3: Royal Golf View Apartment Hotel -->
+    <div class="video-box">
+      <video controls autoplay muted loop playsinline>
+        <source src="videos/video3.mp4" type="video/mp4">
+        Browser yawe ntibasha kwerekana iyi video.
+      </video>
+    </div>
+
+  </header>
+
+  <!-- Ibindi bice by'urubuga rwawe bijya munsi y'aha -->
+  <main>
+    <h1>Murakaza neza ku rubuga rwange</h1>
+  </main>
+
+</body>
+</html>
+      
 
 
