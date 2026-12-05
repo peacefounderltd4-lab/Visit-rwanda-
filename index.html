@@ -7,14 +7,15 @@
   <style>
     :root {
       --primary: #0f5132;
-      --primary-dark: #0a3622;
+      --primary-dark: #093320;
       --accent: #eab308;
+      --accent-hover: #facc15;
       --bg-light: #f8fafc;
-      --text-dark: #1e293b;
+      --text-dark: #0f172a;
       --text-muted: #475569;
       --white: #ffffff;
-      --radius: 12px;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      --radius: 14px;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     }
 
     * {
@@ -28,7 +29,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text-dark);
       background-color: var(--white);
       line-height: 1.6;
@@ -39,8 +40,8 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid #e2e8f0;
     }
 
@@ -61,9 +62,6 @@
       color: var(--primary);
       text-decoration: none;
       letter-spacing: -0.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .brand span {
@@ -73,7 +71,7 @@
     nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 16px;
       align-items: center;
     }
 
@@ -81,7 +79,7 @@
       text-decoration: none;
       color: var(--text-dark);
       font-weight: 600;
-      font-size: 14.5px;
+      font-size: 14px;
       transition: color 0.2s ease;
     }
 
@@ -92,7 +90,7 @@
     .nav-cta {
       background: var(--primary);
       color: var(--white) !important;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
     }
 
@@ -100,38 +98,59 @@
       background: var(--primary-dark);
     }
 
-    /* Hero Section */
+    /* Hero Section with Background Video */
     .hero {
       position: relative;
-      min-height: 78vh;
+      min-height: 82vh;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       color: var(--white);
-      padding: 60px 20px;
-      background: linear-gradient(rgba(10, 40, 25, 0.72), rgba(10, 40, 25, 0.8)),
-                  url("images/ingoro-yumwami-nyanza-1.jpg") center/cover no-repeat,
-                  url("ingoro-yumwami-nyanza-1.jpg") center/cover no-repeat;
-      background-color: #0a3622;
+      padding: 70px 20px;
+      overflow: hidden;
+      background: url("photo1.jpg") center/cover no-repeat;
+      background-color: var(--primary-dark);
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(9, 51, 32, 0.76), rgba(9, 51, 32, 0.85));
+      z-index: 1;
     }
 
     .hero-content {
-      max-width: 820px;
+      position: relative;
+      z-index: 2;
+      max-width: 840px;
     }
 
     .hero-badge {
       display: inline-block;
-      background: rgba(234, 179, 8, 0.2);
+      background: rgba(234, 179, 8, 0.22);
       border: 1px solid var(--accent);
       color: #fef08a;
-      padding: 6px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 16px;
+      letter-spacing: 1.2px;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
@@ -144,7 +163,7 @@
     .hero p {
       font-size: clamp(1rem, 2.2vw, 1.2rem);
       color: #e2e8f0;
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
 
     .hero-buttons {
@@ -154,15 +173,16 @@
       gap: 14px;
     }
 
-    .btn-primary,
-    .btn-secondary {
-      padding: 13px 26px;
+    .btn-primary, .btn-secondary {
+      padding: 13px 28px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 15px;
       text-decoration: none;
       transition: all 0.25s ease;
       display: inline-block;
+      cursor: pointer;
+      border: none;
     }
 
     .btn-primary {
@@ -171,23 +191,23 @@
     }
 
     .btn-primary:hover {
-      background: #facc15;
+      background: var(--accent-hover);
       transform: translateY(-2px);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
       color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.55);
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.26);
     }
 
-    /* Section Containers */
+    /* Sections */
     .section {
-      padding: 64px 20px;
+      padding: 72px 20px;
     }
 
     .section-alt {
@@ -201,14 +221,15 @@
 
     .section-header {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 42px;
+      max-width: 740px;
+      margin: 0 auto 46px;
     }
 
     .section-header h2 {
-      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-size: clamp(1.75rem, 3.5vw, 2.45rem);
       color: var(--primary-dark);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      font-weight: 800;
     }
 
     .section-header p {
@@ -216,11 +237,11 @@
       font-size: 16px;
     }
 
-    /* Destinations Cards */
+    /* Signature Cards */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
+      gap: 24px;
     }
 
     .dest-card {
@@ -234,17 +255,17 @@
     }
 
     .dest-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-5px);
     }
 
     .dest-card img {
       width: 100%;
-      height: 210px;
+      height: 220px;
       object-fit: cover;
     }
 
     .dest-card-body {
-      padding: 20px;
+      padding: 22px;
       flex: 1;
     }
 
@@ -254,9 +275,9 @@
       font-weight: 700;
       color: var(--primary);
       background: #dcfce7;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .dest-card h3 {
@@ -270,36 +291,70 @@
       color: var(--text-muted);
     }
 
-    /* Gallery Styles */
+    /* Six Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .pillar-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
+    }
+
+    .pillar-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .pillar-card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    .pillar-card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    /* Gallery */
     .gallery-filters {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 32px;
+      margin-bottom: 36px;
     }
 
     .filter-btn {
-      padding: 9px 18px;
+      padding: 10px 20px;
       border: 1px solid #cbd5e1;
       border-radius: 999px;
       background: var(--white);
       color: var(--text-dark);
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .filter-btn.active,
-    .filter-btn:hover {
+    .filter-btn.active, .filter-btn:hover {
       background: var(--primary);
       color: var(--white);
       border-color: var(--primary);
     }
 
     .gallery-section {
-      margin-bottom: 44px;
+      margin-bottom: 48px;
     }
 
     .gallery-section.hidden {
@@ -307,95 +362,77 @@
     }
 
     .gallery-section h3 {
-      margin: 0 0 6px;
-      font-size: 21px;
+      font-size: 22px;
       border-left: 4px solid var(--primary);
       padding-left: 12px;
       color: var(--primary-dark);
+      margin-bottom: 6px;
     }
 
     .section-desc {
-      margin: 0 0 18px;
+      margin-bottom: 20px;
       font-size: 15px;
       color: var(--text-muted);
     }
 
     .culture-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
     }
 
-    .culture-gallery img {
-      width: 100%;
-      height: 290px;
-      object-fit: cover;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    .photo-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
       cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: #0f172a;
+      height: 280px;
     }
 
-    .culture-gallery img:hover {
-      transform: scale(1.03);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    .video-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      max-width: 500px;
-    }
-
-    .video-card video {
+    .photo-card img {
       width: 100%;
-      max-height: 520px;
-      border-radius: 10px;
-      background: #000;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+      display: block;
     }
 
-    .video-caption {
-      margin-top: 12px;
-      font-size: 14.5px;
+    .photo-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(9, 51, 32, 0.94));
+      color: var(--white);
+      padding: 32px 14px 12px;
+      font-size: 13.5px;
       font-weight: 600;
-      color: var(--text-dark);
+      line-height: 1.35;
     }
 
-    /* Registration Cards */
+    /* Registration & Contact */
     .register-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      margin-top: 24px;
+      gap: 28px;
     }
 
     .register-card {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: var(--white);
       border-radius: 18px;
-      padding: 36px 26px;
+      padding: 36px 28px;
       box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }
 
     .register-card.ambassador {
       background: linear-gradient(135deg, #0f172a, #1e3a8a);
-    }
-
-    .register-card .badge {
-      display: inline-block;
-      align-self: flex-start;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 14px;
     }
 
     .register-card h3 {
@@ -405,1890 +442,40 @@
 
     .register-card p {
       color: #e2e8f0;
+      margin-bottom: 22px;
       font-size: 15px;
-      margin-bottom: 24px;
     }
 
-    /* Footer */
-    footer {
-      background: #0f172a;
-      color: #cbd5e1;
-      padding: 44px 20px 24px;
-      font-size: 14px;
+    .form-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .footer-grid {
-      max-width: 1200px;
-      margin: 0 auto 28px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-    }
-
-    .footer-grid h4 {
-      color: var(--white);
-      margin-bottom: 12px;
-      font-size: 16px;
-    }
-
-    .footer-grid ul {
-      list-style: none;
-    }
-
-    .footer-grid li {
-      margin-bottom: 8px;
-    }
-
-    .footer-grid a {
-      color: #94a3b8;
-      text-decoration: none;
-    }
-
-    .footer-grid a:hover {
-      color: var(--white);
-    }
-
-    .footer-bottom {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding-top: 18px;
-      border-top: 1px solid #1e293b;
-      text-align: center;
-      color: #94a3b8;
+    .form-box input, .form-box select {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: none;
+      font-size: 14.5px;
+      outline: none;
     }
 
     /* Lightbox Modal */
-    .lightbox-modal {
+    #lightbox {
       display: none;
       position: fixed;
-      z-index: 9999;
       inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      justify-content: center;
-      align-items: center;
+      background: rgba(0, 0, 0, 0.94);
+      z-index: 9999;
       flex-direction: column;
-      padding: 20px;
-    }
-
-    .lightbox-modal.active {
-      display: flex;
-    }
-
-    .lightbox-modal img {
-      max-width: 92%;
-      max-height: 78vh;
-      border-radius: 8px;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
-    }
-
-    .lightbox-caption {
-      color: var(--white);
-      margin-top: 12px;
-      font-size: 15px;
-      text-align: center;
-    }
-
-    .lightbox-close {
-      position: absolute;
-      top: 18px;
-      right: 24px;
-      font-size: 34px;
-      color: var(--white);
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .lightbox-nav {
-      margin-top: 14px;
-      display: flex;
-      gap: 16px;
-    }
-
-    .lightbox-nav button {
-      padding: 8px 18px;
-      font-size: 15px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      background: var(--white);
-      color: #111111;
-      font-weight: 600;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Navigation -->
-  <header>
-    <div class="nav-container">
-      <a href="#home" class="brand">Visit <span>Rwanda</span></a>
-      <nav>
-        <a href="#home">Home</a>
-        <a href="#destinations">Destinations</a>
-        <a href="#gallery">Gallery &amp; Video</a>
-        <a href="#register" class="nav-cta">Register / Book</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <div class="hero-badge">Land of a Thousand Hills</div>
-      <h1>Discover Rwanda's Living Culture, Royal Heritage &amp; Extraordinary Wildlife</h1>
-      <p>From Big Five safaris in Akagera and canopy walks above Nyungwe rainforest to the timeless elegance of traditional Mushanana attire and the King's Palace in Nyanza.</p>
-      <div class="hero-buttons">
-        <a href="#gallery" class="btn-primary">Explore Photo &amp; Video Gallery</a>
-        <a href="#register" class="btn-secondary">Plan Visit or Join as Ambassador</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Destinations & Experiences -->
-  <section class="section" id="destinations">
-    <div class="container">
-      <div class="section-header">
-        <h2>Signature Rwandan Experiences</h2>
-        <p>Experience conservation excellence, vibrant traditions, and unforgettable landscapes across Rwanda.</p>
-      </div>
-
-      <div class="cards-grid">
-        <article class="dest-card">
-          <img src="images/intare-yikirambye-akagera.jpg" alt="Lion in Akagera National Park">
-          <div class="dest-card-body">
-            <span class="dest-tag">Wildlife &amp; Safari</span>
-            <h3>Akagera National Park</h3>
-            <p>Explore savannah plains, lakes, and wetlands teeming with lions, elephants, giraffes, and herds of plains zebras.</p>
-          </div>
-        </article>
-
-        <article class="dest-card">
-          <img src="images/inkende-zinzogera-nyungwe.jpg" alt="Golden monkey in Nyungwe Forest">
-          <div class="dest-card-body">
-            <span class="dest-tag">Rainforest &amp; Canopy</span>
-            <h3>Nyungwe National Park</h3>
-            <p>Walk high above one of Africa's oldest montane rainforests on the Canopy Walkway and encounter rare primates.</p>
-          </div>
-        </article>
-
-        <article class="dest-card">
-          <img src="images/imbyino-gakondo-ingoro-nyanza.jpg" alt="Traditional dancers at King's Palace Museum Nyanza">
-          <div class="dest-card-body">
-            <span class="dest-tag">Culture &amp; Heritage</span>
-            <h3>King's Palace Museum – Nyanza</h3>
-            <p>Step into Rwanda's royal history at Rukari, featuring traditional thatched architecture and Intore cultural performances.</p>
-          </div>
-        </article>
-
-        <article class="dest-card">
-          <img src="images/umukwe-numugeni-gakondo.jpg" alt="Traditional Rwandan wedding attire">
-          <div class="dest-card-body">
-            <span class="dest-tag">Traditions &amp; Ceremonies</span>
-            <h3>Traditional Attire &amp; Weddings</h3>
-            <p>Celebrate Rwandan craftsmanship, grace, and community spirit through vibrant Mushanana garments and traditional ceremonies.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Full Interactive Gallery & Video Section -->
-  <section class="section section-alt" id="gallery">
-    <div class="container">
-      <div class="section-header">
-        <h2>Rwanda Photo &amp; Video Showcase</h2>
-        <p>Filter by theme or click any photograph to view it in full screen.</p>
-      </div>
-
-      <div class="gallery-wrapper" id="galleryWrapper">
-        <div class="gallery-filters">
-          <button type="button" class="filter-btn active" data-filter="all">All Media (30)</button>
-          <button type="button" class="filter-btn" data-filter="attire">Traditional Attire &amp; Weddings (10)</button>
-          <button type="button" class="filter-btn" data-filter="heritage">Culture &amp; Heritage (6)</button>
-          <button type="button" class="filter-btn" data-filter="wildlife">Wildlife &amp; Safari (13)</button>
-          <button type="button" class="filter-btn" data-filter="videos">Videos (1)</button>
-        </div>
-
-        <!-- Category 1: Traditional Attire & Weddings (10) -->
-        <section class="gallery-section" data-category="attire">
-          <h3>Traditional Attire &amp; Weddings</h3>
-          <p class="section-desc">Traditional Rwandan Mushanana garments and ceremonial attire showcasing elegance, heritage, and celebration.</p>
-          <div class="culture-gallery">
-            <img src="images/umukwe-numugeni-gakondo.jpg" alt="Rwandan bride and groom in traditional wedding attire">
-            <img src="images/umugeni-mushanana-ubururu.jpg" alt="Bride wearing a royal blue traditional Mushanana">
-            <img src="images/umugeni-mushanana-move.jpg" alt="Bride wearing a purple traditional Mushanana">
-            <img src="images/abakobwa-mushanana-icyatsi.jpg" alt="Bridesmaids dressed in olive green Mushanana attire">
-            <img src="images/abakobwa-mushanana-umweru.jpg" alt="Bridesmaids in cream and burgundy traditional Mushanana">
-            <img src="images/umugeni-nabamwambariye-1.jpg" alt="Bride and bridesmaids celebrating in traditional Rwandan attire">
-            <img src="images/umukobwa-mushanana-zahabu.jpg" alt="Rwandan woman wearing golden traditional jewelry and attire">
-            <img src="images/umugeni-nabamwambariye-umweru.jpg" alt="Bride and bridesmaids dressed in white and gold Mushanana">
-            <img src="images/abakobwa-mushanana-roze.jpg" alt="Three bridesmaids in blush pink traditional Mushanana">
-            <img src="images/abakobwa-mushanana-umuhondo.jpg" alt="Bridesmaids wearing amber gold and black Mushanana">
-          </div>
-        </section>
-
-        <!-- Category 2: Culture & Heritage - Nyanza (6) -->
-        <section class="gallery-section" data-category="heritage">
-          <h3>Culture &amp; Heritage – King's Palace Museum in Nyanza</h3>
-          <p class="section-desc">Explore Rwanda's royal legacy through the reconstructed traditional royal residence at Rukari in Nyanza and vibrant cultural dances.</p>
-          <div class="culture-gallery">
-            <img src="images/ingoro-yumwami-nyanza-1.jpg" alt="Aerial view of the King's Palace Museum at Rukari, Nyanza">
-            <img src="images/imbyino-gakondo-ingoro-nyanza.jpg" alt="Traditional Rwandan dancers performing at the King's Palace in Nyanza">
-            <img src="images/ingoro-yumwami-nyanza-2.jpg" alt="Traditional thatched royal huts at the King's Palace in Nyanza">
-            <img src="images/inzu-gakondo-yumwami-nyanza.jpg" alt="Traditional royal compound architecture in Nyanza">
-            <img src="images/umukobwa-ku-ngoro-nyanza-1.jpg" alt="Visitor in traditional wrap at the entrance of the King's Palace in Nyanza">
-            <img src="images/umukobwa-ku-ngoro-nyanza-2.jpg" alt="Visitor posing in front of the royal thatched palace in Nyanza">
-          </div>
-        </section>
-
-        <!-- Category 3: Wildlife & Safari - Akagera & Nyungwe (13) -->
-        <section class="gallery-section" data-category="wildlife">
-          <h3>Wildlife &amp; Safari – Akagera &amp; Nyungwe National Parks</h3>
-          <p class="section-desc">Discover Rwanda's rich biodiversity: zebras, giraffes, lions, and elephants in Akagera National Park alongside primates in Nyungwe.</p>
-          <div class="culture-gallery">
-            <img src="images/imparage-zinywa-amazi-akagera.jpg" alt="Herd of zebras drinking at the waterhole in Akagera National Park">
-            <img src="images/imparage-mu-bwatsi-akagera-1.jpg" alt="Zebras grazing on the green plains of Akagera National Park">
-            <img src="images/imparage-akagera-mu-ishyamba.jpg" alt="Zebras standing together in Akagera National Park">
-            <img src="images/imparage-mu-bwatsi-akagera-2.jpg" alt="Plains zebras across the savannah in Akagera National Park">
-            <img src="images/twiga-mu-bwatsi-akagera-1.jpg" alt="Masai giraffe standing in the savannah of Akagera National Park">
-            <img src="images/intare-yikirambye-akagera.jpg" alt="Male lion resting overlooking a lake in Akagera National Park">
-            <img src="images/inzovu-ku-nkombe-y-amazi-akagera-1.jpg" alt="Herd of African elephants gathered along the shoreline in Akagera">
-            <img src="images/umuryango-w-imparage-akagera.jpg" alt="Family of zebras grazing under blue skies in Akagera">
-            <img src="images/inzovu-ku-nkombe-y-amazi-akagera-2.jpg" alt="Elephants walking along the lake edge in Akagera National Park">
-            <img src="images/inkende-zinzogera-nyungwe.jpg" alt="Golden monkey foraging in Nyungwe National Park">
-            <img src="images/inyamanswa-ku-gasozi-akagera.jpg" alt="Topi antelopes surveying the plains in Akagera National Park">
-            <img src="images/twiga-mu-bwatsi-akagera-2.jpg" alt="Giraffe framed against rolling hills in Akagera National Park">
-            <img src="images/imparage-imbere-y-ikiyaga-akagera.jpg" alt="Zebras walking beside Lake Ihema in Akagera National Park">
-          </div>
-        </section>
-    <
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-  const realPhotos = [
-    "photo1.jpg", "Photo2 (1).jpg", "Photo3 (2).jpg", "Photo4 (1).jpg", "Photo5 (1).jpg",
-    "Photo6 (1).jpg", "Photo7 (1).jpg", "Photo8 (1).jpg", "photo9.jpg", "photo10.jpg",
-    "Screenshot_20261205-083649.jpg", "Screenshot_20261205-083702.jpg", "Screenshot_20261205-083713.jpg",
-    "Screenshot_20261205-083724.jpg", "Screenshot_20261205-083737.jpg", "Screenshot_20261205-083805.jpg",
-    "Screenshot_20261205-083816.jpg", "Screenshot_20261205-084109.jpg", "Screenshot_20261205-084127.jpg",
-    "Screenshot_20261205-084138.jpg", "Screenshot_20261205-084153.jpg", "Screenshot_20261205-084215.jpg",
-    "Screenshot_20261205-084256.jpg", "Screenshot_20261205-084512.jpg", "Screenshot_20261205-084533.jpg",
-    "Screenshot_20261205-084624.jpg", "Screenshot_20261205-084639.jpg", "Screenshot_20261205-084730.jpg",
-    "Screenshot_20261205-084744.jpg", "Screenshot_20261205-084804.jpg", "Screenshot_20261205-084820.jpg",
-    "Screenshot_20261205-084835.jpg", "Screenshot_20261205-084852.jpg", "Screenshot_20261205-084906.jpg",
-    "Screenshot_20261205-084926.jpg", "Screenshot_20261205-084941.jpg", "Screenshot_20261205-084956.jpg",
-    "Screenshot_20261205-085012.jpg", "Screenshot_20261205-085119.jpg", "Screenshot_20261205-085226.jpg",
-    "Screenshot_20261205-085256.jpg", "Screenshot_20261205-085335.jpg", "Screenshot_20261205-085411.jpg",
-    "Screenshot_20261205-085504.jpg", "Screenshot_20261205-085559.jpg", "Screenshot_20261205-085657.jpg",
-    "Screenshot_20261205-085725.jpg", "Screenshot_20261205-090051.jpg", "Screenshot_20261205-090104.jpg",
-    "Screenshot_20261205-090207.jpg", "Screenshot_20261205-090249.jpg", "Screenshot_20261205-090351.jpg",
-    "Screenshot_20261205-090512.jpg", "Screenshot_20261205-090556.jpg", "Screenshot_20261205-090750.jpg",
-    "Screenshot_20261205-091106.jpg", "Screenshot_20261205-091153.jpg", "Screenshot_20261205-091245.jpg",
-    "Screenshot_20261205-091339.jpg", "Screenshot_20261205-091456.jpg", "Screenshot_20261205-091551.jpg",
-    "Screenshot_20261205-091724.jpg", "Screenshot_20261205-091832.jpg", "Screenshot_20261205-091951.jpg",
-    "Screenshot_20261205-092041.jpg"
-  ];
-
-  const images = document.querySelectorAll("img");
-  images.forEach((img, index) => {
-    if (realPhotos[index]) {
-      img.src = realPhotos[index];
-    }
-  });
-});
-</script>
-      <style>
-  .photo-wrapper {
-    position: relative;
-    overflow: hidden;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-    cursor: pointer;
-    background: #000;
-  }
-  .photo-wrapper img {
-    display: block;
-    width: 100%;
-    height: 290px;
-    object-fit: cover;
-    transition: transform 0.35s ease;
-  }
-  .photo-wrapper:hover img {
-    transform: scale(1.05);
-  }
-  .photo-label {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(transparent, rgba(10, 54, 34, 0.92));
-    color: #ffffff;
-    padding: 28px 14px 12px;
-    font-size: 13.5px;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-  #rwandaLightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.92);
-    z-index: 9999;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    text-align: center;
-  }
-  #rwandaLightbox img {
-    max-width: 95%;
-    max-height: 78vh;
-    border-radius: 10px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
-  }
-  #rwandaLightboxCaption {
-    color: #fef08a;
-    margin-top: 14px;
-    font-size: 16px;
-    font-weight: 700;
-    max-width: 600px;
-  }
-  #rwandaLightboxClose {
-    position: absolute;
-    top: 18px;
-    right: 22px;
-    background: #eab308;
-    color: #111827;
-    border: none;
-    border-radius: 999px;
-    padding: 8px 16px;
-    font-weight: 800;
-    font-size: 15px;
-    cursor: pointer;
-  }
-</style>
-
-<div id="rwandaLightbox">
-  <button id="rwandaLightboxClose">✕ Funga</button>
-  <img id="rwandaLightboxImg" src="" alt="">
-  <div id="rwandaLightboxCaption"></div>
-</div>
-
-<script>
-window.addEventListener("load", function() {
-  const descriptions = [
-    "Traditional Rwandan Wedding – Umukwe n'Umugeni mu Mushanana",
-    "Royal Blue Mushanana – Ubwiza bw'Umuco Nyarwanda",
-    "Purple Traditional Mushanana – Imyambaro Gakondo y'Ubukwe",
-    "Olive Green Bridesmaids – Abakobwa Bambaye Imishanana",
-    "Cream & Burgundy Attire – Umuco n'Ubusabane mu Bukwe",
-    "Bridal Celebration – Ibyishimo by'Ubukwe bwa Kinyarwanda",
-    "Golden Traditional Jewelry – Imitako Gakondo ya Kinyarwanda",
-    "White & Gold Mushanana – Ubwiza n'Icyubahiro mu Muco",
-    "Blush Pink Mushanana – Abambariye Umugeni mu Muco",
-    "Amber Gold & Black Attire – Umurage w'Imyambarire Nyarwanda",
-    "King's Palace Museum – Ingoro y'Umwami i Rukari, Nyanza",
-    "Intore Cultural Dancers – Imbyino Gakondo ku Ngoro y'Umwami",
-    "Traditional Royal Huts – Inzu za Kinyarwanda i Nyanza",
-    "Royal Compound Architecture – Imyubakire y'Ingoro y'Umwami",
-    "Heritage Visit at Nyanza – Gusura Amateka y'u Rwanda",
-    "Cultural Experience at Rukari – Umurage w'Abami b'u Rwanda",
-    "Akagera Waterhole – Imparage Zinywa Amazi muri Akagera",
-    "Akagera Savannah Plains – Imparage Zirisha mu Bwatsi",
-    "Wildlife in Akagera – Ubwiza bw'Inyamaswa muri Pariki",
-    "Zebras of Akagera – Ubukerarugendo muri Pariki y'Akagera",
-    "Masai Giraffe – Twiga mu Kibaya cya Pariki y'Akagera",
-    "King of the Savannah – Intare muri Pariki y'Akagera",
-    "African Elephants – Inzovu ku Nkombe z'Ikiyaga muri Akagera",
-    "Zebra Family – Umuryango w'Imparage mu Rwanda",
-    "Lakeside Elephants – Inzovu Zitembera ku Kiyaga cya Ihema",
-    "Nyungwe Golden Monkey – Inkende ya Golden Monkey muri Nyungwe",
-    "Topi Antelopes – Inyamanswa ku Gasozi ka Akagera",
-    "Giraffe & Thousand Hills – Twiga imbere y'Imisozi Igihumbi",
-    "Lake Ihema Wildlife – Imparage iruhande rw'Ikiyaga cya Ihema"
-  ];
-
-  const lightbox = document.getElementById("rwandaLightbox");
-  const lbImg = document.getElementById("rwandaLightboxImg");
-  const lbCap = document.getElementById("rwandaLightboxCaption");
-  const lbClose = document.getElementById("rwandaLightboxClose");
-
-  const galleryImgs = document.querySelectorAll(".culture-gallery img");
-  galleryImgs.forEach((img, i) => {
-    const text = descriptions[i] || img.alt || ("Visit Rwanda – Photo " + (i + 1));
-    
-    const wrapper = document.createElement("div");
-    wrapper.className = "photo-wrapper";
-    
-    const label = document.createElement("div");
-    label.className = "photo-label";
-    label.textContent = text;
-    
-    img.parentNode.insertBefore(wrapper, img);
-    wrapper.appendChild(img);
-    wrapper.appendChild(label);
-
-    wrapper.addEventListener("click", function() {
-      lbImg.src = img.src;
-      lbCap.textContent = text;
-      lightbox.style.display = "flex";
-    });
-  });
-
-  lbClose.addEventListener("click", () => lightbox.style.display = "none");
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) lightbox.style.display = "none";
-  });
-});
-</script>
-      <style>
-  .hero {
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-bg-video {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    min-width: 100%;
-    min-height: 100%;
-    width: auto;
-    height: auto;
-    transform: translate(-50%, -50%);
-    object-fit: cover;
-    z-index: 0;
-  }
-  .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(10, 40, 25, 0.65);
-    z-index: 1;
-  }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-  }
-</style>
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-  const hero = document.querySelector(".hero");
-  if (!hero) return;
-
-  // Hindura aha wandike izina nyaryo rya video yawe iri kuri GitHub
-  const videoFileName = "video.mp4";
-
-  const video = document.createElement("video");
-  video.className = "hero-bg-video";
-  video.src = videoFileName;
-  video.autoplay = true;
-  video.muted = true;
-  video.loop = true;
-  video.playsInline = true;
-
-  const overlay = document.createElement("div");
-  overlay.className = "hero-overlay";
-
-  hero.insertBefore(overlay, hero.firstChild);
-  hero.insertBefore(video, hero.firstChild);
-});
-</script>
-      <style>
-  .photo-wrapper {
-    position: relative;
-    overflow: hidden;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-    cursor: pointer;
-    background: #000;
-  }
-  .photo-wrapper img {
-    display: block;
-    width: 100%;
-    height: 290px;
-    object-fit: cover;
-    transition: transform 0.35s ease;
-  }
-  .photo-wrapper:hover img {
-    transform: scale(1.05);
-  }
-  .photo-label {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(transparent, rgba(10, 54, 34, 0.92));
-    color: #ffffff;
-    padding: 28px 14px 12px;
-    font-size: 13.5px;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-  #rwandaLightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.92);
-    z-index: 9999;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    text-align: center;
-  }
-  #rwandaLightbox img {
-    max-width: 95%;
-    max-height: 78vh;
-    border-radius: 10px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
-  }
-  #rwandaLightboxCaption {
-    color: #fef08a;
-    margin-top: 14px;
-    font-size: 16px;
-    font-weight: 700;
-    max-width: 600px;
-  }
-  #rwandaLightboxClose {
-    position: absolute;
-    top: 18px;
-    right: 22px;
-    background: #eab308;
-    color: #111827;
-    border: none;
-    border-radius: 999px;
-    padding: 8px 16px;
-    font-weight: 800;
-    font-size: 15px;
-    cursor: pointer;
-  }
-</style>
-
-<div id="rwandaLightbox">
-  <button id="rwandaLightboxClose">✕ Funga</button>
-  <img id="rwandaLightboxImg" src="" alt="">
-  <div id="rwandaLightboxCaption"></div>
-</div>
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-  // Urutonde rw'amafoto yose 65 adasubirwamo
-  const allUniquePhotos = [
-    "photo1.jpg", "Photo2 (1).jpg", "Photo3 (2).jpg", "Photo4 (1).jpg", "Photo5 (1).jpg",
-    "Photo6 (1).jpg", "Photo7 (1).jpg", "Photo8 (1).jpg", "photo9.jpg", "photo10.jpg",
-    "Screenshot_20261205-083649.jpg", "Screenshot_20261205-083702.jpg", "Screenshot_20261205-083713.jpg",
-    "Screenshot_20261205-083724.jpg", "Screenshot_20261205-083737.jpg", "Screenshot_20261205-083805.jpg",
-    "Screenshot_20261205-083816.jpg", "Screenshot_20261205-084109.jpg", "Screenshot_20261205-084127.jpg",
-    "Screenshot_20261205-084138.jpg", "Screenshot_20261205-084153.jpg", "Screenshot_20261205-084215.jpg",
-    "Screenshot_20261205-084256.jpg", "Screenshot_20261205-084512.jpg", "Screenshot_20261205-084533.jpg",
-    "Screenshot_20261205-084624.jpg", "Screenshot_20261205-084639.jpg", "Screenshot_20261205-084730.jpg",
-    "Screenshot_20261205-084744.jpg", "Screenshot_20261205-084804.jpg", "Screenshot_20261205-084820.jpg",
-    "Screenshot_20261205-084835.jpg", "Screenshot_20261205-084852.jpg", "Screenshot_20261205-084906.jpg",
-    "Screenshot_20261205-084926.jpg", "Screenshot_20261205-084941.jpg", "Screenshot_20261205-084956.jpg",
-    "Screenshot_20261205-085012.jpg", "Screenshot_20261205-085119.jpg", "Screenshot_20261205-085226.jpg",
-    "Screenshot_20261205-085256.jpg", "Screenshot_20261205-085335.jpg", "Screenshot_20261205-085411.jpg",
-    "Screenshot_20261205-085504.jpg", "Screenshot_20261205-085559.jpg", "Screenshot_20261205-085657.jpg",
-    "Screenshot_20261205-085725.jpg", "Screenshot_20261205-090051.jpg", "Screenshot_20261205-090104.jpg",
-    "Screenshot_20261205-090207.jpg", "Screenshot_20261205-090249.jpg", "Screenshot_20261205-090351.jpg",
-    "Screenshot_20261205-090512.jpg", "Screenshot_20261205-090556.jpg", "Screenshot_20261205-090750.jpg",
-    "Screenshot_20261205-091106.jpg", "Screenshot_20261205-091153.jpg", "Screenshot_20261205-091245.jpg",
-    "Screenshot_20261205-091339.jpg", "Screenshot_20261205-091456.jpg", "Screenshot_20261205-091551.jpg",
-    "Screenshot_20261205-091724.jpg", "Screenshot_20261205-091832.jpg", "Screenshot_20261205-091951.jpg",
-    "Screenshot_20261205-092041.jpg"
-  ];
-
-  // 1. Amafoto 4 ya mbere ajya mu makarita yo hejuru (Signature Experiences)
-  const topCards = document.querySelectorAll(".dest-card img");
-  topCards.forEach((img, idx) => {
-    if (allUniquePhotos[idx]) {
-      img.src = allUniquePhotos[idx];
-    }
-  });
-
-  // 2. Amafoto 61 asigaye yose ajya muri Gallery nta na rimwe risubiwemo
-  const remainingPhotos = allUniquePhotos.slice(topCards.length);
-  const galleries = document.querySelectorAll(".culture-gallery");
-
-  const lightbox = document.getElementById("rwandaLightbox");
-  const lbImg = document.getElementById("rwandaLightboxImg");
-  const lbCap = document.getElementById("rwandaLightboxCaption");
-  const lbClose = document.getElementById("rwandaLightboxClose");
-
-  const sectionTitles = [
-    "Traditional Attire & Weddings – Imishanana n'Ubukwe Nyarwanda",
-    "Culture & Heritage – Ingoro y'Umwami i Nyanza n'Umuco",
-    "Wildlife & Safari – Pariki y'Akagera na Nyungwe"
-  ];
-
-  if (galleries.length > 0) {
-    // Gusiba ibyari bisanzwe muri buri gallery kugira ngo hatagira igisubiramo
-    galleries.forEach(g => g.innerHTML = "");
-
-    const perGallery = Math.ceil(remainingPhotos.length / galleries.length);
-
-    remainingPhotos.forEach((fileName, index) => {
-      const galleryIndex = Math.min(Math.floor(index / perGallery), galleries.length - 1);
-      const targetGallery = galleries[galleryIndex];
-      const captionText = (sectionTitles[galleryIndex] || "Visit Rwanda") + " (#" + (index + 1) + ")";
-
-      const wrapper = document.createElement("div");
-      wrapper.className = "photo-wrapper";
-
-      const img = document.createElement("img");
-      img.src = fileName;
-      img.alt = captionText;
-      img.loading = "lazy";
-
-      const label = document.createElement("div");
-      label.className = "photo-label";
-      label.textContent = captionText;
-
-      wrapper.appendChild(img);
-      wrapper.appendChild(label);
-      targetGallery.appendChild(wrapper);
-
-      wrapper.addEventListener("click", function() {
-        lbImg.src = fileName;
-        lbCap.textContent = captionText;
-        lightbox.style.display = "flex";
-      });
-    });
-  }
-
-  lbClose.addEventListener("click", () => lightbox.style.display = "none");
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) lightbox.style.display = "none";
-  });
-});
-</script>
-      <!DOCTYPE html>
-<html lang="rw">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Urubuga Rwange</title>
-  <style>
-    /* Iyi CSS ishyira video zose hejuru ku murongo umwe */
-    .top-video-section {
-      display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: center;
-      gap: 15px;
       padding: 20px;
-      background-color: #f4f4f4;
-    }
-
-    .video-box {
-      flex: 1 1 300px; /* Ituma zingana kandi zikishyira ku murongo */
-      max-width: 400px;
-    }
-
-    .video-box video {
-      width: 100%;
-      height: 250px;
-      object-fit: cover; /* Bituma video zuzura neza mu kadirishya */
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Igice cyo hejuru kirimo video zose -->
-  <header class="top-video-section">
-    
-    <!-- Video ya 1: Zebras -->
-    <div class="video-box">
-      <video controls autoplay muted loop playsinline>
-        <source src="videos/video1.mp4" type="video/mp4">
-        Browser yawe ntibasha kwerekana iyi video.
-      </video>
-    </div>
-
-    <!-- Video ya 2: Ikiraro mu ishyamba -->
-    <div class="video-box">
-      <video controls autoplay muted loop playsinline>
-        <source src="videos/video2.mp4" type="video/mp4">
-        Browser yawe ntibasha kwerekana iyi video.
-      </video>
-    </div>
-
-    <!-- Video ya 3: Royal Golf View Apartment Hotel -->
-    <div class="video-box">
-      <video controls autoplay muted loop playsinline>
-        <source src="videos/video3.mp4" type="video/mp4">
-        Browser yawe ntibasha kwerekana iyi video.
-      </video>
-    </div>
-
-  </header>
-
-  <!-- Ibindi bice by'urubuga rwawe bijya munsi y'aha -->
-  <main>
-    <h1>Murakaza neza ku rubuga rwange</h1>
-  </main>
-
-</body>
-</html>
-      
-      
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visit Rwanda - Purpose-Driven Tourism</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: #f4f6f5;
-      color: #333;
-      line-height: 1.6;
-    }
-
-    /* Navigation Bar */
-    nav {
-      background-color: #145a32;
-      color: #fff;
-      padding: 15px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    }
-
-    nav .logo {
-      font-size: 1.3rem;
-      font-weight: bold;
-      color: #f1c40f;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    nav ul li a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    nav ul li a:hover {
-      color: #f1c40f;
-    }
-
-    /* Top Video Section */
-    .video-section {
-      background-color: #e9f2ec;
-      padding: 25px 5%;
-      border-bottom: 3px solid #145a32;
-    }
-
-    .video-section h2 {
       text-align: center;
-      color: #145a32;
-      margin-bottom: 18px;
-      font-size: 1.4rem;
     }
 
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .video-card {
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      border-top: 4px solid #f1c40f;
-    }
-
-    .video-card video {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-      background: #000;
-    }
-
-    .video-card p {
-      padding: 10px;
-      text-align: center;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #145a32;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1200px;
-      margin: 30px auto;
-      padding: 0 5%;
-    }
-
-    .section-title {
-      text-align: center;
-      color: #145a32;
-      font-size: 1.6rem;
-      margin: 35px 0 20px;
-    }
-
-    /* Cards for Vision & Pillars */
-    .card {
-      background: #fff;
-      padding: 22px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      margin-bottom: 20px;
-      border-top: 4px solid #145a32;
-    }
-
-    .card h3 {
-      color: #145a32;
-      margin-bottom: 10px;
-      font-size: 1.15rem;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
-    .pillars-grid .card ul {
-      margin-left: 18px;
-      margin-top: 10px;
-    }
-
-    .pillars-grid .card ul li {
-      margin-bottom: 8px;
-      font-size: 0.92rem;
-    }
-
-    /* Photo Gallery Section */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .photo-card {
-      background: #fff;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-
-    .photo-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-card span {
-      display: block;
-      padding: 8px;
-      font-size: 0.85rem;
-      color: #555;
-      font-weight: 500;
-    }
-
-    /* Lightbox Modal for Full View */
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 2000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0,0,0,0.88);
-      justify-content: center;
-      align-items: center;
-    }
-
-    .modal img {
-      max-width: 92%;
-      max-height: 88%;
-      border-radius: 8px;
-    }
-
-    .modal .close {
-      position: absolute;
-      top: 20px;
-      right: 30px;
-      color: #fff;
-      font-size: 35px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    /* Forms Section */
-    .forms-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 25px;
-      margin-top: 20px;
-    }
-
-    .form-card {
-      background: #fff;
-      padding: 25px;
-      border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-      border-top: 4px solid #145a32;
-    }
-
-    .form-card h3 {
-      color: #145a32;
-      margin-bottom: 6px;
-    }
-
-    .form-card p.desc {
-      font-size: 0.88rem;
-      color: #666;
-      margin-bottom: 18px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.88rem;
-      margin-bottom: 5px;
-      color: #222;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 0.92rem;
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 12px;
-      background-color: #d4ac0d;
-      color: #111;
-      font-weight: bold;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 1rem;
-      margin-top: 8px;
-    }
-
-    .btn-submit:hover {
-      background-color: #b7950b;
-    }
-
-    footer {
-      background-color: #145a32;
-      color: #fff;
-      text-align: center;
-      padding: 20px;
-      margin-top: 40px;
-      font-size: 0.9rem;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- TOP NAVIGATION -->
-  <nav>
-    <div class="logo">Visit Rwanda</div>
-    <ul>
-      <li><a href="#videos">Videos</a></li>
-      <li><a href="#vision">Vision</a></li>
-      <li><a href="#pillars">6 Pillars</a></li>
-      <li><a href="#images">Images</a></li>
-      <li><a href="#forms">Forms & Membership</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- TOP VIDEOS SECTION (ALL 3 VIDEOS AT THE TOP) -->
-  <section id="videos" class="video-section">
-    <h2>Featured Experiences & Investments in Rwanda</h2>
-    <div class="video-grid">
-      
-      <!-- Video 1: Zebras -->
-      <div class="video-card">
-        <video controls autoplay muted loop playsinline>
-          <source src="videos/video1.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <p>Wildlife & Nature Exploration</p>
-      </div>
-
-      <!-- Video 2: Canopy Walkway -->
-      <div class="video-card">
-        <video controls autoplay muted loop playsinline>
-          <source src="videos/video2.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <p>Nyungwe Canopy Adventure</p>
-      </div>
-
-      <!-- Video 3: Royal Golf View -->
-      <div class="video-card">
-        <video controls autoplay muted loop playsinline>
-          <source src="videos/video3.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <p>Royal Golf View Apartment Hotel</p>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="container">
-
-    <!-- EXECUTIVE SUMMARY & CORE VISION -->
-    <section id="vision">
-      <h2 class="section-title">Executive Summary & Core Vision</h2>
-      
-      <div class="card">
-        <h3>Executive Summary</h3>
-        <p>Traditional tourism often centers solely on leisure and wildlife. This framework expands Rwanda's tourism value proposition into six high-impact pillars: <strong>Religious, Educational, Cultural & Heritage, Medical & Mental Health, Investment, and Volunteer & Philanthropic Tourism.</strong> Together, these pillars create meaningful journeys that foster spiritual renewal, knowledge exchange, emotional recovery, economic growth, and sustainable community support.</p>
-      </div>
-
-      <div class="card">
-        <h3>Core Vision</h3>
-        <p>To connect local communities, institutions, and international visitors through structured, purpose-driven travel experiences that deliver measurable social, health, cultural, and economic benefits.</p>
-      </div>
-    </section>
-
-    <!-- THE SIX PILLARS -->
-    <section id="pillars">
-      <h2 class="section-title">The Six Pillars of Purpose-Driven Tourism</h2>
-      <div class="pillars-grid">
-        
-        <div class="card">
-          <h3>1. Religious Tourism</h3>
-          <p>Traveling to sacred sites and participating in faith-based gatherings for spiritual growth, worship, and fellowship.</p>
-          <ul>
-            <li><strong>Sacred & Pilgrimage Sites:</strong> Visiting holy landmarks such as Kibeho and other historically significant religious destinations.</li>
-            <li><strong>Mass Prayers & Conventions:</strong> Attending large-scale prayer gatherings (including in Ruhango and beyond), fellowships, and Christian conferences.</li>
-            <li><strong>Spiritual Enrichment:</strong> Participating in spiritual retreats, worship services, offerings, and gospel music concerts.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>2. Educational Tourism</h3>
-          <p>Traveling with the primary purpose of gaining knowledge, conducting research, and learning through direct observation and experience.</p>
-          <ul>
-            <li><strong>Historical Transformation:</strong> Studying the history of Rwanda—its journey of unity and reconciliation, governance, and national development.</li>
-            <li><strong>Natural Attractions & Ecology:</strong> Exploring national parks, lakes, mountains, and wildlife to study geography, biodiversity, and conservation.</li>
-            <li><strong>Academic & Institutional Visits:</strong> School study tours, academic field trips, workshops, and visits to industries and technology hubs.</li>
-          </ul>
-          <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visit Rwanda - Purpose-Driven Tourism</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: #f4f6f5;
-      color: #333;
-      line-height: 1.6;
-    }
-
-    /* Navigation Bar */
-    nav {
-      background-color: #145a32;
-      color: #fff;
-      padding: 15px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    }
-
-    nav .logo {
-      font-size: 1.3rem;
-      font-weight: bold;
-      color: #f1c40f;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    nav ul li a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    nav ul li a:hover {
-      color: #f1c40f;
-    }
-
-    /* Top Video Section */
-    .video-section {
-      background-color: #e9f2ec;
-      padding: 25px 5%;
-      border-bottom: 3px solid #145a32;
-    }
-
-    .video-section h2 {
-      text-align: center;
-      color: #145a32;
-      margin-bottom: 18px;
-      font-size: 1.4rem;
-    }
-
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .video-card {
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      border-top: 4px solid #f1c40f;
-    }
-
-    .video-card video {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-      background: #000;
-    }
-
-    .video-card p {
-      padding: 10px;
-      text-align: center;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #145a32;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1200px;
-      margin: 30px auto;
-      padding: 0 5%;
-    }
-
-    .section-title {
-      text-align: center;
-      color: #145a32;
-      font-size: 1.6rem;
-      margin: 35px 0 20px;
-    }
-
-    /* Cards for Vision & Pillars */
-    .card {
-      background: #fff;
-      padding: 22px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      margin-bottom: 20px;
-      border-top: 4px solid #145a32;
-    }
-
-    .card h3 {
-      color: #145a32;
-      margin-bottom: 10px;
-      font-size: 1.15rem;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
-    .pillars-grid .card ul {
-      margin-left: 18px;
-      margin-top: 10px;
-    }
-
-    .pillars-grid .card ul li {
-      margin-bottom: 8px;
-      font-size: 0.92rem;
-    }
-
-    /* Photo Gallery Section */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .photo-card {
-      background: #fff;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-
-    .photo-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-card span {
-      display: block;
-      padding: 8px;
-      font-size: 0.85rem;
-      color: #555;
-      font-weight: 500;
-    }
-
-    /* Lightbox Modal for Full View */
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 2000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0,0,0,0.88);
-      justify-content: center;
-      align-items: center;
-    }
-
-    .modal img {
-      max-width: 92%;
-      max-height: 88%;
-      border-radius: 8px;
-    }
-
-    .modal .close {
-      position: absolute;
-      top: 20px;
-      right: 30px;
-      color: #fff;
-      font-size: 35px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    /* Forms Section */
-    .forms-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 25px;
-      margin-top: 20px;
-    }
-
-    .form-card {
-      background: #fff;
-      padding: 25px;
-      border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-      border-top: 4px solid #145a32;
-    }
-
-    .form-card h3 {
-      color: #145a32;
-      margin-bottom: 6px;
-    }
-
-    .form-card p.desc {
-      font-size: 0.88rem;
-      color: #666;
-      margin-bottom: 18px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.88rem;
-      margin-bottom: 5px;
-      color: #222;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 0.92rem;
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 12px;
-      background-color: #d4ac0d;
-      color: #111;
-      font-weight: bold;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 1rem;
-      margin-top: 8px;
-    }
-
-    .btn-submit:hover {
-      background-color: #b7950b;
-    }
-
-    footer {
-      background-color: #145a32;
-      color: #fff;
-      text-align: center;
-      padding: 20px;
-      margin-top: 40px;
-      font-size: 0.9rem;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- TOP NAVIGATION -->
-  <nav>
-    <div class="logo">Visit Rwanda</div>
-    <ul>
-      <li><a href="#videos">Videos</a></li>
-      <li><a href="#vision">Vision</a></li>
-      <li><a href="#pillars">6 Pillars</a></li>
-      <li><a href="#images">Images</a></li>
-      <li><a href="#forms">Forms & Membership</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- TOP VIDEOS SECTION (ALL 3 VIDEOS AT THE TOP) -->
-  <section id="videos" class="video-section">
-    <h2>Featured Experiences & Investments in Rwanda</h2>
-    <div class="video-grid">
-      
-      <!-- Video 1: Zebras -->
-      <div class="video-card">
-        <video controls autoplay muted loop playsinline>
-          <source src="videos/video1.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <p>Wildlife & Nature Exploration</p>
-      </div>
-
-      <!-- Video 2: Canopy Walkway -->
-      <div class="video-card">
-        <video controls autoplay muted loop playsinline>
-          <source src="videos/video2.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <p>Nyungwe Canopy Adventure</p>
-      </div>
-
-      <!-- Video 3: Royal Golf View -->
-      <div class="video-card">
-        <video controls autoplay muted loop playsinline>
-          <source src="videos/video3.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <p>Royal Golf View Apartment Hotel</p>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="container">
-
-    <!-- EXECUTIVE SUMMARY & CORE VISION -->
-    <section id="vision">
-      <h2 class="section-title">Executive Summary & Core Vision</h2>
-      
-      <div class="card">
-        <h3>Executive Summary</h3>
-        <p>Traditional tourism often centers solely on leisure and wildlife. This framework expands Rwanda's tourism value proposition into six high-impact pillars: <strong>Religious, Educational, Cultural & Heritage, Medical & Mental Health, Investment, and Volunteer & Philanthropic Tourism.</strong> Together, these pillars create meaningful journeys that foster spiritual renewal, knowledge exchange, emotional recovery, economic growth, and sustainable community support.</p>
-      </div>
-
-      <div class="card">
-        <h3>Core Vision</h3>
-        <p>To connect local communities, institutions, and international visitors through structured, purpose-driven travel experiences that deliver measurable social, health, cultural, and economic benefits.</p>
-      </div>
-    </section>
-
-    <!-- THE SIX PILLARS -->
-    <section id="pillars">
-      <h2 class="section-title">The Six Pillars of Purpose-Driven Tourism</h2>
-      <div class="pillars-grid">
-        
-        <div class="card">
-          <h3>1. Religious Tourism</h3>
-          <p>Traveling to sacred sites and participating in faith-based gatherings for spiritual growth, worship, and fellowship.</p>
-          <ul>
-            <li><strong>Sacred & Pilgrimage Sites:</strong> Visiting holy landmarks such as Kibeho and other historically significant religious destinations.</li>
-            <li><strong>Mass Prayers & Conventions:</strong> Attending large-scale prayer gatherings (including in Ruhango and beyond), fellowships, and Christian conferences.</li>
-            <li><strong>Spiritual Enrichment:</strong> Participating in spiritual retreats, worship services, offerings, and gospel music concerts.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>2. Educational Tourism</h3>
-          <p>Traveling with the primary purpose of gaining knowledge, conducting research, and learning through direct observation and experience.</p>
-          <ul>
-            <li><strong>Historical Transformation:</strong> Studying the history of Rwanda—its journey of unity and reconciliation, governance, and national development.</li>
-            <li><strong>Natural Attractions & Ecology:</strong> Exploring national parks, lakes, mountains, and wildlife to study geography, biodiversity, and conservation.</li>
-            <li><strong>Academic & Institutional Visits:</strong> School study tours, academic field trips, workshops, and visits to industries and technology hubs.</li>
-          </ul>
-          <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visit Rwanda - Purpose-Driven Tourism</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: #f4f6f5;
-      color: #333;
-      line-height: 1.6;
-    }
-
-    /* MENU YO HEJURU */
-    nav {
-      background-color: #145a32;
-      color: #fff;
-      padding: 15px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-    }
-
-    nav .logo {
-      font-size: 1.35rem;
-      font-weight: bold;
-      color: #f1c40f;
-      text-decoration: none;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    nav ul li a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    nav ul li a:hover {
-      color: #f1c40f;
-    }
-
-    /* VIDEO 3 HEJURU */
-    .video-section {
-      background-color: #e9f2ec;
-      padding: 25px 5%;
-      border-bottom: 3px solid #145a32;
-    }
-
-    .video-section h2 {
-      text-align: center;
-      color: #145a32;
-      margin-bottom: 18px;
-      font-size: 1.4rem;
-    }
-
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .video-card {
-      background: #fff;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      border-top: 4px solid #f1c40f;
-    }
-
-    .video-card video {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-      background: #000;
-    }
-
-    .video-card p {
-      padding: 10px;
-      text-align: center;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #145a32;
-    }
-
-    /* CONTAINER */
-    .container {
-      max-width: 1200px;
-      margin: 25px auto;
-      padding: 0 5%;
-    }
-
-    .section-title {
-      text-align: center;
-      color: #145a32;
-      font-size: 1.6rem;
-      margin: 40px 0 20px;
-    }
-
-    /* CARDS (VISION, 6 PILLARS, IMPACT) */
-    .card {
-      background: #fff;
-      padding: 22px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      margin-bottom: 20px;
-      border-top: 4px solid #145a32;
-    }
-
-    .card h3 {
-      color: #145a32;
-      margin-bottom: 10px;
-      font-size: 1.15rem;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
-    .pillars-grid .card ul {
-      margin-left: 18px;
-      margin-top: 10px;
-    }
-
-    .pillars-grid .card ul li {
-      margin-bottom: 8px;
-      font-size: 0.92rem;
-    }
-
-    /* GALLERY SECTION */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .photo-card {
-      background: #fff;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-
-    .photo-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-card span {
-      display: block;
-      padding: 8px;
-      font-size: 0.85rem;
-      color: #555;
-      font-weight: 500;
-    }
-
-    /* MODAL FOR FULL VIEW */
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 2000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0,0,0,0.88);
-      justify-content: center;
-      align-items: center;
-    }
-
-    .modal img {
-      max-width: 92%;
-      max-height: 88%;
-      border-radius: 8px;
-    }
-
-    .modal .close {
-      position: absolute;
-      top: 20px;
-      right: 30px;
-      color: #fff;
-      font-size: 35px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    /* FORMS & MEMBERSHIP SECTION */
-    .forms-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 25px;
-      margin-top: 20px;
-    }
-
-    .form-card {
-      background: #fff;
-      padding: 25px;
-      border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-      border-top: 4px solid #145a32;
-    }
-
-    .form-card h3 {
-      color: #145a32;
-      margin-bottom: 6px;
-      font-size: 1.2rem;
-    }
-
-    .form-card p.desc {
-      font-size: 0.88rem;
-      color: #666;
-      margin-bottom: 18px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.88rem;
-      margin-bottom: 5px;
-      color: #222;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 0.92rem;
-    }
-
-    .btn-submit {
-      width: 100%;
-      padding: 12px;
-      background-color: #d4ac0d;
-      color: #111;
-      font-weight: bold;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 1rem;
-      margin-top: 8px;
-    }
-
-    .btn-submit:hover {
-      background-color: #b7950b;
-    }
-
-    /* CONTACT & FOOTER */
-    footer {
-      background-color: #145a32;
-      color: #fff;
-      text-align: center;
-      padding: 30px 5%;
-      margin-top: 50px;
-    }
-
-    footer h3 {
-      color: #f1c40f;
-      margin-bottom: 10px;
-    }
-
-    footer p {
-      font-size: 0.92rem;
-      margin-bottom: 6px;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- MENU YO HEJURU -->
-  <nav>
-    <a href="#" class="logo">Visit Rwanda</a>
-    <ul>
-      <li><a href="#vision">Vision</a></li>
-      <li><a href="#pillars">6 Pillars</a></li>
-      <li><a href="#impact">Impact</a></li>
-      <li><a href="#images">Images</a></li>
-      <li><a href="#forms">Forms &amp; Membership</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- VIDEO 3 ZOSE HEJURU -->
-  <section id="videos" class="video-section">
-    <h2>Featured Experiences &amp; Investments in Rwanda</h2>
-    <div class="video-grid">
-      <div class="video-card">
-        <video controls autoplay muted loop playsinline>
-          <source src="videos/video1.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <p>Wildlife &amp; Nature Exploration</p>
-      </div>
-
-      <div class="video-card">
-        <video controls autoplay muted loop playsinline>
-          <source src="videos/video2.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <p>Nyungwe Canopy Adventure</p>
-      </div>
-
-      <div class="video-card">
-        <video controls autoplay muted loop playsinline>
-          <source src="videos/video3.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-        <p>Royal Golf View Apartment Hotel</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="container">
-
-    <!-- EXECUTIVE SUMMARY & CORE VISION -->
-    <section id="vision">
-      <h2 class="section-title">Executive Summary &amp; Core Vision</h2>
-      <div class="card">
-        <h3>Executive Summary</h3>
-        <p>Traditional tourism often centers solely on leisure and wildlife. This framework expands Rwanda's tourism value proposition into six high-impact pillars: <strong>Religious, Educational, Cultural &amp; Heritage, Medical &amp; Mental Health, Investment, and Volunteer &amp; Philanthropic Tourism.</strong> Together, these pillars create meaningful journeys that foster spiritual renewal, knowledge exchange, emotional recovery, economic growth, and sustainable community support.</p>
-      </div>
-
-      <div class="card">
-        <h3>Core Vision</h3>
-        <p>To connect local communities, institutions, and international visitors through structured, purpose-driven travel experiences that deliver measurable social, health, cultural, and economic benefits.</p>
-      </div>
-    </section>
-
-    <!-- THE SIX PILLARS -->
-    <section id="pillars">
-      <h2 class="section-title">The Six Pillars of Purpose-Driven Tourism</h2>
-      <div class="pillars-grid">
-        <div class="card">
-          <h3>1. Religious Tourism</h3>
-          <p>Traveling to sacred sites and participating in faith-based gatherings for spiritual growth, worship, and fellowship.</p>
-          <ul>
-            <li><strong>Sacred &amp; Pilgrimage Sites:</strong> Visiting holy landmarks such as Kibeho and other historically significant religious destinations.</li>
-            <li><strong>Mass Prayers &amp; Conventions:</strong> Attending large-scale prayer gatherings (including in Ruhango and beyond), fellowships, and Christian conferences.</li>
-            <li><strong>Spiritual Enrichment:</strong> Participating in spiritual retreats, worship services, offerings, and gospel music concerts.</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>2. Educational Tourism</h3>
-          <p>Traveling with the primary purpose of gaining knowledge, conducting research, and learning through direct observation and experience.</p>
-          <ul>
-            <li><strong>Historical Transformation:</strong> Studying the history of Rwanda—its journey of unity and reconciliation, governance, and national development.</li>
-
-          
-
-
+    #lightbox img {
+      max-width: 94%;
+      max-height: 74vh;
+      border-radius: 12px;
+  
