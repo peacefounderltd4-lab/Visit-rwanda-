@@ -893,5 +893,173 @@ document.addEventListener("DOMContentLoaded", function() {
   hero.insertBefore(video, hero.firstChild);
 });
 </script>
-      
+      <style>
+  .photo-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    background: #000;
+  }
+  .photo-wrapper img {
+    display: block;
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .photo-wrapper:hover img {
+    transform: scale(1.05);
+  }
+  .photo-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(10, 54, 34, 0.92));
+    color: #ffffff;
+    padding: 28px 14px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  #rwandaLightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 9999;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+  #rwandaLightbox img {
+    max-width: 95%;
+    max-height: 78vh;
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  }
+  #rwandaLightboxCaption {
+    color: #fef08a;
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    max-width: 600px;
+  }
+  #rwandaLightboxClose {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    background: #eab308;
+    color: #111827;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+  }
+</style>
+
+<div id="rwandaLightbox">
+  <button id="rwandaLightboxClose">✕ Funga</button>
+  <img id="rwandaLightboxImg" src="" alt="">
+  <div id="rwandaLightboxCaption"></div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // Urutonde rw'amafoto yose 65 adasubirwamo
+  const allUniquePhotos = [
+    "photo1.jpg", "Photo2 (1).jpg", "Photo3 (2).jpg", "Photo4 (1).jpg", "Photo5 (1).jpg",
+    "Photo6 (1).jpg", "Photo7 (1).jpg", "Photo8 (1).jpg", "photo9.jpg", "photo10.jpg",
+    "Screenshot_20261205-083649.jpg", "Screenshot_20261205-083702.jpg", "Screenshot_20261205-083713.jpg",
+    "Screenshot_20261205-083724.jpg", "Screenshot_20261205-083737.jpg", "Screenshot_20261205-083805.jpg",
+    "Screenshot_20261205-083816.jpg", "Screenshot_20261205-084109.jpg", "Screenshot_20261205-084127.jpg",
+    "Screenshot_20261205-084138.jpg", "Screenshot_20261205-084153.jpg", "Screenshot_20261205-084215.jpg",
+    "Screenshot_20261205-084256.jpg", "Screenshot_20261205-084512.jpg", "Screenshot_20261205-084533.jpg",
+    "Screenshot_20261205-084624.jpg", "Screenshot_20261205-084639.jpg", "Screenshot_20261205-084730.jpg",
+    "Screenshot_20261205-084744.jpg", "Screenshot_20261205-084804.jpg", "Screenshot_20261205-084820.jpg",
+    "Screenshot_20261205-084835.jpg", "Screenshot_20261205-084852.jpg", "Screenshot_20261205-084906.jpg",
+    "Screenshot_20261205-084926.jpg", "Screenshot_20261205-084941.jpg", "Screenshot_20261205-084956.jpg",
+    "Screenshot_20261205-085012.jpg", "Screenshot_20261205-085119.jpg", "Screenshot_20261205-085226.jpg",
+    "Screenshot_20261205-085256.jpg", "Screenshot_20261205-085335.jpg", "Screenshot_20261205-085411.jpg",
+    "Screenshot_20261205-085504.jpg", "Screenshot_20261205-085559.jpg", "Screenshot_20261205-085657.jpg",
+    "Screenshot_20261205-085725.jpg", "Screenshot_20261205-090051.jpg", "Screenshot_20261205-090104.jpg",
+    "Screenshot_20261205-090207.jpg", "Screenshot_20261205-090249.jpg", "Screenshot_20261205-090351.jpg",
+    "Screenshot_20261205-090512.jpg", "Screenshot_20261205-090556.jpg", "Screenshot_20261205-090750.jpg",
+    "Screenshot_20261205-091106.jpg", "Screenshot_20261205-091153.jpg", "Screenshot_20261205-091245.jpg",
+    "Screenshot_20261205-091339.jpg", "Screenshot_20261205-091456.jpg", "Screenshot_20261205-091551.jpg",
+    "Screenshot_20261205-091724.jpg", "Screenshot_20261205-091832.jpg", "Screenshot_20261205-091951.jpg",
+    "Screenshot_20261205-092041.jpg"
+  ];
+
+  // 1. Amafoto 4 ya mbere ajya mu makarita yo hejuru (Signature Experiences)
+  const topCards = document.querySelectorAll(".dest-card img");
+  topCards.forEach((img, idx) => {
+    if (allUniquePhotos[idx]) {
+      img.src = allUniquePhotos[idx];
+    }
+  });
+
+  // 2. Amafoto 61 asigaye yose ajya muri Gallery nta na rimwe risubiwemo
+  const remainingPhotos = allUniquePhotos.slice(topCards.length);
+  const galleries = document.querySelectorAll(".culture-gallery");
+
+  const lightbox = document.getElementById("rwandaLightbox");
+  const lbImg = document.getElementById("rwandaLightboxImg");
+  const lbCap = document.getElementById("rwandaLightboxCaption");
+  const lbClose = document.getElementById("rwandaLightboxClose");
+
+  const sectionTitles = [
+    "Traditional Attire & Weddings – Imishanana n'Ubukwe Nyarwanda",
+    "Culture & Heritage – Ingoro y'Umwami i Nyanza n'Umuco",
+    "Wildlife & Safari – Pariki y'Akagera na Nyungwe"
+  ];
+
+  if (galleries.length > 0) {
+    // Gusiba ibyari bisanzwe muri buri gallery kugira ngo hatagira igisubiramo
+    galleries.forEach(g => g.innerHTML = "");
+
+    const perGallery = Math.ceil(remainingPhotos.length / galleries.length);
+
+    remainingPhotos.forEach((fileName, index) => {
+      const galleryIndex = Math.min(Math.floor(index / perGallery), galleries.length - 1);
+      const targetGallery = galleries[galleryIndex];
+      const captionText = (sectionTitles[galleryIndex] || "Visit Rwanda") + " (#" + (index + 1) + ")";
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "photo-wrapper";
+
+      const img = document.createElement("img");
+      img.src = fileName;
+      img.alt = captionText;
+      img.loading = "lazy";
+
+      const label = document.createElement("div");
+      label.className = "photo-label";
+      label.textContent = captionText;
+
+      wrapper.appendChild(img);
+      wrapper.appendChild(label);
+      targetGallery.appendChild(wrapper);
+
+      wrapper.addEventListener("click", function() {
+        lbImg.src = fileName;
+        lbCap.textContent = captionText;
+        lightbox.style.display = "flex";
+      });
+    });
+  }
+
+  lbClose.addEventListener("click", () => lightbox.style.display = "none");
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.style.display = "none";
+  });
+});
+</script>
+
 
