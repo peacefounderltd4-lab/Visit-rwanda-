@@ -1898,6 +1898,397 @@ document.addEventListener("DOMContentLoaded", function() {
             <li><strong>Natural Attractions & Ecology:</strong> Exploring national parks, lakes, mountains, and wildlife to study geography, biodiversity, and conservation.</li>
             <li><strong>Academic & Institutional Visits:</strong> School study tours, academic field trips, workshops, and visits to industries and technology hubs.</li>
           </ul>
+          <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit Rwanda - Purpose-Driven Tourism</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f4f6f5;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* MENU YO HEJURU */
+    nav {
+      background-color: #145a32;
+      color: #fff;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+
+    nav .logo {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: #f1c40f;
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: #f1c40f;
+    }
+
+    /* VIDEO 3 HEJURU */
+    .video-section {
+      background-color: #e9f2ec;
+      padding: 25px 5%;
+      border-bottom: 3px solid #145a32;
+    }
+
+    .video-section h2 {
+      text-align: center;
+      color: #145a32;
+      margin-bottom: 18px;
+      font-size: 1.4rem;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .video-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-top: 4px solid #f1c40f;
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .video-card p {
+      padding: 10px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #145a32;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1200px;
+      margin: 25px auto;
+      padding: 0 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      color: #145a32;
+      font-size: 1.6rem;
+      margin: 40px 0 20px;
+    }
+
+    /* CARDS (VISION, 6 PILLARS, IMPACT) */
+    .card {
+      background: #fff;
+      padding: 22px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      border-top: 4px solid #145a32;
+    }
+
+    .card h3 {
+      color: #145a32;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .pillars-grid .card ul {
+      margin-left: 18px;
+      margin-top: 10px;
+    }
+
+    .pillars-grid .card ul li {
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    /* GALLERY SECTION */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .photo-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-card span {
+      display: block;
+      padding: 8px;
+      font-size: 0.85rem;
+      color: #555;
+      font-weight: 500;
+    }
+
+    /* MODAL FOR FULL VIEW */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.88);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal img {
+      max-width: 92%;
+      max-height: 88%;
+      border-radius: 8px;
+    }
+
+    .modal .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 35px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* FORMS & MEMBERSHIP SECTION */
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .form-card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      border-top: 4px solid #145a32;
+    }
+
+    .form-card h3 {
+      color: #145a32;
+      margin-bottom: 6px;
+      font-size: 1.2rem;
+    }
+
+    .form-card p.desc {
+      font-size: 0.88rem;
+      color: #666;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+      color: #222;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background-color: #d4ac0d;
+      color: #111;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover {
+      background-color: #b7950b;
+    }
+
+    /* CONTACT & FOOTER */
+    footer {
+      background-color: #145a32;
+      color: #fff;
+      text-align: center;
+      padding: 30px 5%;
+      margin-top: 50px;
+    }
+
+    footer h3 {
+      color: #f1c40f;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENU YO HEJURU -->
+  <nav>
+    <a href="#" class="logo">Visit Rwanda</a>
+    <ul>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#pillars">6 Pillars</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#images">Images</a></li>
+      <li><a href="#forms">Forms &amp; Membership</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- VIDEO 3 ZOSE HEJURU -->
+  <section id="videos" class="video-section">
+    <h2>Featured Experiences &amp; Investments in Rwanda</h2>
+    <div class="video-grid">
+      <div class="video-card">
+        <video controls autoplay muted loop playsinline>
+          <source src="videos/video1.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <p>Wildlife &amp; Nature Exploration</p>
+      </div>
+
+      <div class="video-card">
+        <video controls autoplay muted loop playsinline>
+          <source src="videos/video2.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <p>Nyungwe Canopy Adventure</p>
+      </div>
+
+      <div class="video-card">
+        <video controls autoplay muted loop playsinline>
+          <source src="videos/video3.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <p>Royal Golf View Apartment Hotel</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+
+    <!-- EXECUTIVE SUMMARY & CORE VISION -->
+    <section id="vision">
+      <h2 class="section-title">Executive Summary &amp; Core Vision</h2>
+      <div class="card">
+        <h3>Executive Summary</h3>
+        <p>Traditional tourism often centers solely on leisure and wildlife. This framework expands Rwanda's tourism value proposition into six high-impact pillars: <strong>Religious, Educational, Cultural &amp; Heritage, Medical &amp; Mental Health, Investment, and Volunteer &amp; Philanthropic Tourism.</strong> Together, these pillars create meaningful journeys that foster spiritual renewal, knowledge exchange, emotional recovery, economic growth, and sustainable community support.</p>
+      </div>
+
+      <div class="card">
+        <h3>Core Vision</h3>
+        <p>To connect local communities, institutions, and international visitors through structured, purpose-driven travel experiences that deliver measurable social, health, cultural, and economic benefits.</p>
+      </div>
+    </section>
+
+    <!-- THE SIX PILLARS -->
+    <section id="pillars">
+      <h2 class="section-title">The Six Pillars of Purpose-Driven Tourism</h2>
+      <div class="pillars-grid">
+        <div class="card">
+          <h3>1. Religious Tourism</h3>
+          <p>Traveling to sacred sites and participating in faith-based gatherings for spiritual growth, worship, and fellowship.</p>
+          <ul>
+            <li><strong>Sacred &amp; Pilgrimage Sites:</strong> Visiting holy landmarks such as Kibeho and other historically significant religious destinations.</li>
+            <li><strong>Mass Prayers &amp; Conventions:</strong> Attending large-scale prayer gatherings (including in Ruhango and beyond), fellowships, and Christian conferences.</li>
+            <li><strong>Spiritual Enrichment:</strong> Participating in spiritual retreats, worship services, offerings, and gospel music concerts.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>2. Educational Tourism</h3>
+          <p>Traveling with the primary purpose of gaining knowledge, conducting research, and learning through direct observation and experience.</p>
+          <ul>
+            <li><strong>Historical Transformation:</strong> Studying the history of Rwanda—its journey of unity and reconciliation, governance, and national development.</li>
+
           
 
 
